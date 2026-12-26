@@ -1000,7 +1000,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
     const n = next(s, ref), top = Math.max(...ref.steps.filter((q) => q[1] === 'heat' && q[0] >= 0).map((q) => q[2]))
     return sh(NAME.play, `<dl><dt>參考</dt><dd>${ref.name} ${ref.date}・${ref.g} g</dd><dt>最高火力</dt><dd>${top}%</dd>${n ? `<dt>下一個動作</dt><dd>${mmss(n[0])} ${n[1] === 'heat' ? '火力' : '風量'} → ${n[2]}</dd>` : ''}</dl>${on ? '<button class="btn wide" data-act="auto:man">切回手動</button>' : '<button class="btn wide pri" data-act="auto:on:play">開啟重播</button>'}`)
   }
-  // 入豆前：參考（或換算配方）的起始值。閘道不會自己送，要人在各條滑軌上按「帶入」；不一致也不擋入豆
+  // 入豆前：參考的起始值。閘道不會自己送，要人在各條滑軌上按「帶入」；不一致也不擋入豆
   const first = (ref, id) => { const q = ref.steps.filter((x) => x[1] === id && x[0] <= 0).pop(); return q ? q[2] : null }
   const start = (s, w) => { w.i = null; s.auto = w; s.msg = null; s.fired = {} }
   const off = (s) => { const a = s.auto; if (!a) return; if (s.stuck && a.k === 'pid') { s.msg = { c: 'bad', t: '沒有切成功，仍在自動', d: '要關火請按「關火」', retry: true }; return } s.auto = null; const b = back(s); if (b === 0) s.m.set('heat', 0); s.msg = b == null ? { c: 'warn', t: '已切回手動，火力無法確認', d: '請看機台', ack: true } : { c: 'info', t: `已切回手動，火力 ${s.m.heat}%`, d: '', left: 6 } }
@@ -1486,7 +1486,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
       const refs = (i) => BEANS[i][1].map((r, j) => `<button data-act="ref:${i}:${j}" aria-pressed="${sel(r)}"><b>${r.date}</b><span>${line(r)}</span></button>`).join('') + (done ? '' : `<button data-act="ref:${i}:x" aria-pressed="${!!free && BEANS[i][0] === o.name}"><b>不用參考</b><span>自由烘</span></button>`)
       if (k === 'batch') { // 鍋間：點豆子就選好並帶入最近一次的參考；烘焙中只能換參考
         const bi = BEANS.findIndex((b) => b[0] === o.name)
-        const kg = `<div class="kgr"><label>下豆量</label><div class="stp"><button class="btn" data-act="g:in"><b>${o.g} g</b>${ic('pen')}</button></div></div>${!free && o.g !== REF.g ? `<p class="fnote">參考 ${REF.g} g，已換算</p>` : ''}`
+        const kg = `<div class="kgr"><label>下豆量</label><div class="stp"><button class="btn" data-act="g:in"><b>${o.g} g</b>${ic('pen')}</button></div></div>${!free && o.g !== REF.g ? `<p class="fnote">參考 ${REF.g} g</p>` : ''}`
         sheet = sh(idle ? `下一鍋${need('batch.next')}` : '這一鍋', idle ? `${kg}${Remind.aimRow(o, aim(o), aimFrom(o))}<div class="opt">${BEANS.map((b, i) => `<div><button data-act="bean:${i}" aria-pressed="${i === bi}"><b>${b[0]}</b><span>${i === bi ? (free ? '無參考' : line(REF)) : line(b[1][0])}</span></button><button class="ib" data-act="sheet:refs:${i}" aria-label="${b[0]}：選參考">${ic('next')}</button></div>`).join('')}</div>` : `<div class="opt">${refs(bi)}</div>`)
       }
       if (k === 'g') sheet = Wt.sheet(o, s, { sh, ic, idle }); if (k === 'glist') sheet = Wt.list(o, { sh, ic, esc })
