@@ -706,6 +706,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
       return r || !num
     }
     { const n0 = box.length, k0 = k.length; names(); if (!putEt()) { box.length = n0; k.length = k0; putEt(true); names() } } // 排氣溫的數字比線的名稱重要
+    // 回溫點整鍋都要比對：移出畫面後固定寫在左邊
+    if (okT && ph && m.ev.TP != null && m.ev.TP <= t0) { const q = []; for (let y = yT0 + fs + 2; y < yT; y += fs) q.push(...slide(L + 4, W - R - 90, y)); put(`回溫 ${mmss(m.ev.TP)}${C('TP')}`, 'ev', q) }
     // 5 入豆溫；參考還沒到的事件
     if (tgt) { const y = Y(d.target), q = []; for (let x = rx - 2; x > L + 60; x -= 12) q.push([x, y - 5, 'end'], [x, y + fs + 4, 'end']); put(`入豆 ${Math.round(d.target)}`, 'rl', q) }
     for (const [e, t, x, y] of next) if (y > yT0 && y < yT) { const q = []; for (const dy of [fs + 6, fs + 14, fs + 24, fs + 36, fs + 50, -10, -20]) for (const dx of [0, 12, -12, 24, -24, 40, -40]) if (y + dy < yT - 2 && y + dy - fs > yT0) q.push([x + dx, y + dy, 'middle']); put(`${EV[e]} ${mmss(t)}`, 'rl', q) }
