@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>Roastio Dock 試玩 3.0</title>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>Roastio Dock 試用</title>
 <meta name="claude:search" content="咖啡烘豆介面的試用頁。用模擬資料烘完一鍋：調火力與風量，看豆溫與 RoR 曲線變化，標記轉黃、一爆、出豆。曲線可以雙指縮放、拖曳、按住看讀值。手機與平板介面，可加速、暫停、重來。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -403,6 +403,14 @@
 .dock.p6 .tablet.app .trk,.dock.p6 .tablet.app .trk .vb,.dock.p6 .tablet.app .ctl .pm{height:52px;min-height:52px}.dock.p6 .tablet.app .trk .vb b,.dock.p6 .tablet.app .trk .vb span span{font-size:26px;line-height:26px}.dock.p6 .tablet.app .trk .vb small{font-size:12px;line-height:16px}.dock.p6 .tablet.app .ctl+.ctl{margin-top:6px}.dock.p6 .tablet.app .md{margin-bottom:6px}.dock.p6 .tablet .sc .pad{padding:8px}.dock.p6 .tablet .evr button{height:52px}
 /* 出豆後兩張圖互換：手機在左上角（寫按了會換成哪一張），平板與全畫面是兩段切換 */
 .dock .cnr.l.w,.dock .phone.app .cnr.w>button{width:56px}.dock .phone.app .cnr .sw1 span{display:flex;align-items:center;gap:2px;padding:0 5px 0 4px;white-space:nowrap}.dock .phone.app .cnr .sw1 .ic{width:12px;height:12px;margin:0}.dock .ch .sw{margin:0 auto 0 -8px}.dock .r2 .it em{font-style:normal;margin-left:4px;color:var(--d-ink-2)}
+/* 復原條：浮在大鍵上方，不佔位置。新的下一步先淡掉 1.5 秒 */
+.dock .acts{position:relative}.dock .acts>.uz{position:absolute!important;right:var(--d-s2);bottom:calc(100% + 6px);height:48px!important;width:auto;margin:0;display:flex;align-items:center;gap:2px;padding:0 4px 0 16px;border-radius:14px;background:var(--d-chip-on);color:var(--d-on-chip);font-size:16px;white-space:nowrap;box-shadow:0 6px 20px rgba(42,33,28,.25);z-index:3}.dock .uz b{font-weight:600;margin-left:4px;font-variant-numeric:tabular-nums}.dock .uz button{height:48px;min-width:64px;padding:0 12px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:4px}.dock.big .uz{font-size:20px}
+.dock .acts>.go{transition:opacity .15s}.dock .acts>.go.lk{opacity:.45}
+/* 手動記錄：空心、有邊框、名稱前有鉛筆；程式可控是實心 */
+.dock .ctl.log .trk{background:var(--d-surface);box-shadow:inset 0 0 0 1.5px var(--d-line-strong)}.dock .ctl.log .fl0{background:none}.dock .app .ctl.log .pm{background:var(--d-surface);box-shadow:inset 0 0 0 1.5px var(--d-line-strong)}.dock .ctl.log label .ic,.dock .btn.log .ic{width:13px;height:13px;margin-right:3px;vertical-align:-2px;stroke-width:2.2}.dock .btn.log,.dock .phone.app .fbs .btn.log{background:var(--d-surface);box-shadow:inset 0 0 0 1.5px var(--d-line-strong)}
+.dock .app .acts .stop.no,.dock .acts .stop.no{border:1px dashed var(--d-line-strong);background:none;color:var(--d-ink-2);font-size:15px;line-height:20px;font-weight:600;display:grid;place-items:center;align-content:center;cursor:default}
+.dock .sc>[hidden]{display:none!important}.dock.big .acts .stop.no{font-size:20px;line-height:26px}.tablet .acts>.go{margin-left:auto}
+.phone:not(.land) .acts>.uz{right:70px} /* 不蓋住最下面那條的 ＋ */
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
 .tr{height:100vh;height:100dvh;display:flex;flex-direction:column;font:500 14px/20px -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#2A211C;-webkit-text-size-adjust:none;text-size-adjust:none}
@@ -427,6 +435,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
 .tr .bx div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
 .tr .bx button{height:48px;background:#EFE8DE;border-radius:6px;font-weight:600}
 .tr .bx button[aria-pressed=true]{background:#2A211C;color:#fff}
+.tr .st .cb{padding:0 10px;margin:0 2px;height:36px;border-radius:6px;background:rgba(255,255,255,.14)}.tr .st button.cf:not([hidden])+*{margin-left:0}
+.tr .cp section{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;margin-top:8px}.tr .cp section h2{font-size:16px;color:#2A211C;margin:0;font-weight:600}.tr .cp .bx>div{padding:8px 0 10px;border-bottom:1px solid #E4DBD0}.tr .cp .bx>div button{background:none;box-shadow:inset 0 0 0 1px #93857A}.tr .cp .bx>div button[aria-pressed=true]{background:#2A211C}
 </style></head><body><div id="app"></div>
 <script>
 // SPDX-License-Identifier: AGPL-3.0-or-later
@@ -605,7 +615,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
     const P = o.panels || 'full', L = Math.ceil(fs * 1.8) + 7, R = P === 'gap' && !o.lane && !o.corner ? 12 : L, [t0, t1, lo, hi, rl, rm] = (v.hr = clamp((2 * fs + 6) / Math.max(30, H - 5.5 * fs - 28), 0.2, 0.45), frame)(v, d, W - L - R, o.ease, P), cl = 0, ch = 100
     const hasR = P !== 'gap', ph = P === 'gap' ? '' : o.phase || ''
     // 最上面：階段名一行，下面留給事件（夠高寫兩行，矮的寫成一行）；曲線不會畫到那裡
-    const row = fs + 5, head = Math.max(ph ? fs + 8 : row, o.corner ? 24 : 0), tall = H >= (W > 560 ? 300 : 260), bot = H - Math.max(BOT, fs + 8), lane = o.lane || 0, yT0 = TOP + head + (ph ? (tall ? 2 * fs + 6 : row) : 0), phH = 2, yT = bot - (lane ? lane + 6 : 0) - phH, hT = Math.max(0, yT - yT0), yR0 = yT0, yR = yT, yC0 = bot - lane
+    const row = fs + 5, head = Math.max(ph ? fs + 8 : row, o.corner ? 24 : 0), tall = H >= (W > 560 ? 300 : 260), bot = H - Math.max(BOT, fs + 8), ids = o.lanes || ['heat', 'air'], lane = Math.round((o.lane || 0) * [0, 0.6, 1][ids.length]), yT0 = TOP + head + (ph ? (tall ? 2 * fs + 6 : row) : 0), phH = 2, yT = bot - (lane ? lane + 6 : 0) - phH, hT = Math.max(0, yT - yT0), yR0 = yT0, yR = yT, yC0 = bot - lane
     const X = (t) => L + (t - t0) / (t1 - t0) * (W - L - R), Y = (x) => yT - (x - lo) / (hi - lo) * hT, okT = hT > 15, okR = hasR && okT, Z = (x) => yR - (x - rl) / (rm - rl) * (yR - yR0)
     const seen = (x) => !(dead != null && x.t >= dead) && x.t <= now, sec = (t1 - t0) / (W - L - R), step = sec > 6 ? 10 : sec > 3 ? 5 : sec > 1 ? 3 : 1, rx = X(t1)
     const box = [], ln = [], k = [], wide = (s) => [...String(s)].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e80 ? fs : fs * 0.6), 0)
@@ -665,9 +675,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
     // 火力、風量各走一條，不共用刻度線：上條火力（填色），下條風量（只有線）。虛線是各自的參考
     const strips = []
     if (lane > 12) {
-      const hA = Math.round((lane - 4) * 0.42), yA0 = bot - hA, yHb = yA0 - 4, end = Math.min(dead ?? now, now, t1)
+      const hA = !ids.includes('air') ? -4 : !ids.includes('heat') ? lane : Math.round((lane - 4) * 0.42), yA0 = bot - hA, yHb = yA0 - 4, end = Math.min(dead ?? now, now, t1)
       const seg = (src, id, e) => { const q = src.steps.filter((x) => x[1] === id); return q.map((x, i) => [Math.max(t0, x[0]), Math.min(e, q[i + 1] ? q[i + 1][0] : e), x[2]]).filter((x) => x[1] > x[0]) }
-      for (const [id, y0, y1, cls, txt] of [['heat', yC0, yHb, 'hl', 'lh'], ['air', yA0, bot, 'al', 'la']]) {
+      for (const [id, y0, y1, cls, txt] of [['heat', yC0, yHb, 'hl', 'lh'], ['air', yA0, bot, 'al', 'la']]) { if (!ids.includes(id)) continue
         const word = y1 - y0 >= fs + 9, top = y0 + (word ? fs + 2 : 2), C = (x) => y1 - 1.5 - (x - cl) / (ch - cl) * (y1 - 1.5 - top), D = (q) => q.map((x, i) => `${i ? 'L' : 'M'}${n1(X(x[0]))} ${n1(C(x[2]))}H${n1(X(x[1]))}`).join(''), q = seg(m, id, end)
         g += hl(y1); let s = line('rf', D(seg(ref, id, Math.min(t1, ref.t)).filter((x) => x[1] > 0)))
         if (q.length) s = (id === 'heat' ? line('hf', `${D(q)}V${n1(y1)}H${n1(X(q[0][0]))}Z`) : '') + s + line(cls, D(q))
@@ -959,7 +969,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
     }).join('')}</section>`
   }
   const back = (s) => (s.backTo === undefined ? s.m.heat : s.backTo), goes = (s) => { const b = back(s); return b == null ? '請看機台' : b === 0 && s.m.heat > 0 ? '會降到 0%' : `維持 ${b}%` }
-  const next = (s, ref, id) => ref.steps.find((q) => (!id || q[1] === id) && q[0] > Math.max(s.m.t, 0) && q[0] < ref.ev.DROP)
+  const next = (s, ref, id) => ref.steps.find((q) => (!id || q[1] === id) && (!s.may || s.may(q[1])) && q[0] > Math.max(s.m.t, 0) && q[0] < ref.ev.DROP)
   const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.round(t) % 60).padStart(2, '0')}`
   const sheet = (k, c) => {
     const { s, m, sh, free, ref } = c, no = why(k, c), on = s.auto && s.auto.k === k
@@ -969,7 +979,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
       return sh(NAME.pid, `${free ? '' : `<div class="sg" role="group" aria-label="目標"><button data-act="auto:mode:fix" aria-pressed="${!f}">固定溫度</button><button data-act="auto:mode:follow" aria-pressed="${!!f}">跟隨參考曲線</button></div>`}<div class="svr">${f ? `<span><small>現在的目標</small><b>${ref.at(Math.min(Math.max(m.t, 0), ref.t)).bt.toFixed(0)}°</b></span>` : `<button class="pm" data-act="auto:sv:-5">−5</button><button class="pm" data-act="auto:sv:-1">−1</button><span><small>目標豆溫</small><b>${sv}°</b></span><button class="pm" data-act="auto:sv:1">+1</button><button class="pm" data-act="auto:sv:5">+5</button>`}</div><p class="fnote">現在豆溫 ${m.bt.toFixed(1)}°。開著時火力由 PID 調，不能手動調火；風量照常。</p>${on ? '<button class="btn wide" data-act="close">完成</button>' : `<button class="btn wide pri" data-act="auto:on:pid">${cold ? '開啟，到機台確認' : '開啟自動控溫'}</button>`}`)
     }
     const n = next(s, ref), top = Math.max(...ref.steps.filter((q) => q[1] === 'heat' && q[0] >= 0).map((q) => q[2]))
-    return sh(NAME.play, `<dl><dt>參考</dt><dd>${ref.name} ${ref.date}・${ref.kg.toFixed(1)} kg</dd><dt>最高火力</dt><dd>${top}%</dd><dt>下一個動作</dt><dd>${n ? `${mmss(n[0])} ${n[1] === 'heat' ? '火力' : '風量'} → ${n[2]}` : '沒有了'}</dd></dl><p class="fnote">只重播火力、風量，不會標記，也不會出豆。你可以隨時手動調，下一個動作到了會再蓋過去。只到這一鍋為止。</p>${on ? '<button class="btn wide" data-act="auto:man">切回手動，維持現在的火力</button>' : '<button class="btn wide pri" data-act="auto:on:play">開啟，到機台確認</button>'}`)
+    return sh(NAME.play, `<dl><dt>參考</dt><dd>${ref.name} ${ref.date}・${ref.kg.toFixed(1)} kg</dd><dt>最高火力</dt><dd>${top}%</dd><dt>下一個動作</dt><dd>${n ? `${mmss(n[0])} ${n[1] === 'heat' ? '火力' : '風量'} → ${n[2]}` : '沒有了'}</dd></dl><p class="fnote">只重播火力${s.may && !s.may('air') ? '' : '、風量'}，不會入豆，也不會出豆。你可以隨時手動調，下一個動作到了會再蓋過去。只到這一鍋為止。</p>${on ? '<button class="btn wide" data-act="auto:man">切回手動，維持現在的火力</button>' : '<button class="btn wide pri" data-act="auto:on:play">開啟，到機台確認</button>'}`)
   }
   // 入豆前：參考（或換算配方）的起始值。閘道不會自己送，要人在各條滑軌上按「帶入」；不一致也不擋入豆
   const first = (ref, id) => { const q = ref.steps.filter((x) => x[1] === id && x[0] <= 0).pop(); return q ? q[2] : null }
@@ -995,7 +1005,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
       const x = m.at(m.t), e = target(s, ref) - x.bt, r = Math.max(-10, Math.min(30, x.ror || 0)), k = a.follow ? 3 : 4, base = a.follow ? ref.steps.filter((q) => q[1] === 'heat' && q[0] <= Math.max(m.t, 0)).pop()[2] : 1.2 * (Math.max(0, Math.min(18, e)) - r) + 20
       if (a.i == null || a.f0 !== a.follow) { a.f0 = a.follow; a.i = m.heat - base - k * e }
       a.i = Math.max(-12, Math.min(12, a.i * 0.97 + e * 0.05)); m.set('heat', Math.round(Math.max(0, Math.min(100, base + k * e + a.i))))
-    } else if (!m.gap && !m.pre) for (const q of ref.steps) if (q[0] === m.t && q[0] < ref.ev.DROP) m.set(q[1], q[2])
+    } else if (!m.gap && !m.pre) for (const q of ref.steps) if (q[0] === m.t && q[0] < ref.ev.DROP && (!s.may || s.may(q[1]))) m.set(q[1], q[2])
     if (a.k === 'play' && m.gap && s.back && m.t >= 60) { s.auto = null; s.msg = { c: 'info', t: '這一鍋已結束，重播已關閉', d: '下一鍋要重新開啟', ack: true } }
   }
   const lost = (s) => { const a = s.auto; if (!a) return; s.auto = null; s.msg = { c: 'bad', t: a.k === 'play' ? '斷線，已停止重播' : '斷線，已關閉自動控溫', d: a.k === 'play' ? '火力停在最後的值' : '恢復連線時會關火', ack: true } }
@@ -1007,11 +1017,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
 // 第一層放什麼：烘豆師直接在主畫面上拖。依機台、依裝置種類記住。關火與下一個標記固定，拖不動。
 // 放不放得下是實際量出來的：用最擠的兩個畫面（一爆後、等入豆）各排一次，曲線低於下限就不收。
 (() => {
-  const S = 's', B = 'b', G = { heat: S, air: S, drum: S, md: 'r', 入豆門: B, 出豆門: B, 冷卻盤: B, FCe: B, SCs: B, memo: B }
-  const N = { heat: '火力', air: '風量', drum: '轉速', md: '手動｜自動｜重播', 入豆門: '入豆門', 出豆門: '出豆門', 冷卻盤: '冷卻盤', FCe: '一爆結束', SCs: '二爆', memo: '備註' }
-  const TAB = ['heat', 'air', 'drum', '入豆門', '出豆門', '冷卻盤'], DEF = ['heat', 'air', 'drum'], MIN = { dev: 0.32, wait: 0.28 }, ROW = 4 // 按鈕一排最多 4 個
-  const tab = (o) => o.device === 'tablet', mem = {}, key = (o) => `roastio-dock-mock:first2:${tab(o) ? 't' : 'p'}:${o.drum === false ? 'B' : 'A'}`
-  const have = (o) => (tab(o) ? TAB : Object.keys(G)).filter((id) => id !== 'drum' || o.drum !== false), def = (o) => (tab(o) ? TAB : DEF).filter((id) => have(o).includes(id))
+  const S = 's', B = 'b', G = { heat: S, air: S, drum: S, md: 'r', 冷卻盤: B, FCe: B, SCs: B, memo: B }
+  const N = { heat: '火力', air: '風量', drum: '轉速', md: '手動｜自動｜重播', 冷卻盤: '冷卻盤', FCe: '一爆結束', SCs: '二爆', memo: '備註' }
+  const TAB = ['heat', 'air', 'drum', '冷卻盤'], DEF = ['heat', 'air', 'drum'], MIN = { dev: 0.32, wait: 0.28 }, ROW = 4 // 按鈕一排最多 4 個
+  const cp = (o, id) => (o.cap && o.cap[id]) || 'ctl' // 機台能力，見 dock.js
+  const tab = (o) => o.device === 'tablet', mem = {}, key = (o) => `roastio-dock-mock:first2:${tab(o) ? 't' : 'p'}:${have(o).join()}`
+  const have = (o) => (tab(o) ? TAB : Object.keys(G)).filter((id) => ({ heat: 1, air: 1, drum: 1, 冷卻盤: 1, md: 1 }[id] ? (id === 'md' ? cp(o, 'heat') === 'ctl' : cp(o, id === '冷卻盤' ? 'cool' : id) !== 'no') : true)), def = (o) => (tab(o) ? TAB : DEF).filter((id) => have(o).includes(id))
   const load = (o) => {
     const k = key(o); if (!mem[k]) { let v = null; try { v = JSON.parse(localStorage.getItem(k)) } catch { /* 不給用就只記到關掉為止 */ } mem[k] = Array.isArray(v) ? v : def(o) }
     const h = have(o); return mem[k].filter((id) => h.includes(id))
@@ -1125,21 +1136,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
 
   // 火力、風量（自動控溫開著時，火力的位置是目標溫度）
   const ctl = (id, c) => {
-    const { s, m, can, fresh, val, nxt, held, ic, ref, A, LBL, rng } = c, { lo, hi, step, unit: U } = rng(id), pct = (x) => Math.max(0, Math.min(100, (x - lo) / (hi - lo) * 100)), low = lo > 0 ? `${LBL[id]}最低` : `${LBL[id]}歸零`, a = s.auto, pid = id === 'heat' && a && a.k === 'pid', play = a && a.k === 'play', v = val(id), dr = s.drag && s.drag.id === id ? s.drag : null, zr = can && !pid && s.zero && s.zero.id === id
+    const { s, m, can, fresh, val, nxt, held, ic, ref, A, LBL, rng } = c, { lo, hi, step, unit: U } = rng(id), pct = (x) => Math.max(0, Math.min(100, (x - lo) / (hi - lo) * 100)), low = lo > 0 ? `${LBL[id]}最低` : `${LBL[id]}歸零`, a = s.auto, pid = id === 'heat' && a && a.k === 'pid', play = a && a.k === 'play' && !c.log, v = val(id), dr = s.drag && s.drag.id === id ? s.drag : null, zr = can && !pid && s.zero && s.zero.id === id
     const sent = s.sent[id], ok = s.okd && s.okd[id] > performance.now(), off = s.diff && s.diff[id], want = dr ? dr.v : zr ? null : sent, ud = can && !pid && !dr && !zr && !held(id) && s.undo && s.undo.id === id && s.undo.till > performance.now() && (sent != null ? sent : v) === s.undo.to ? s.undo : null
     const R = !c.free && ref && fresh && !c.idle ? ref.steps.filter((q) => q[1] === id && q[0] <= m.t).pop() : null, rv = R && R[2]
     const n = play && fresh ? A.next(s, ref, id) : null, unit = `<i>${U}</i>`, sv = pid && Math.round(A.target(s, ref))
     const ini = c.idle && !c.free && ref && can && !play ? A.first(ref, id) : null // 入豆前：這一條的起始值。不一致給按鈕，一致打勾
-    const st = zr ? `<button class="zr" data-act="zero:${id}" aria-label="${low}，再按一次確認"><small>再按一次</small><b>${low}</b></button>` : ud ? `<button class="zr ud" data-act="revert:${id}" aria-label="復原${LBL[id]} ${ud.v}${U}"><small>${sent != null ? '設定中' : '已到位'}</small><b>復原 ${ud.v}</b></button>` : !fresh ? '' : held(id) ? '<small class="stt w">等機台確認</small>' : dr ? `<small class="stt w">${dr.out ? '放手取消' : dr.v === lo ? '放手後再確認' : dr.top ? `一次最多 +${Math.round((hi - lo) * 0.2)}` : '放手送出'}</small>` : sent != null ? '<small class="stt w">設定中</small>' : off != null ? `<small class="stt e">設 ${off}，讀回 ${v}</small>` : ok ? `<small class="stt o">${ic('ok')}已到位</small>`
-      : ini != null && !pid ? (ini === v ? `<small class="stt o" aria-label="和起始設定一致">${ic('ok')}入豆 ${ini}</small>` : `<button class="zr ini1" data-act="init:${id}" aria-label="${LBL[id]}帶入起始設定 ${ini}${U}"><b>帶入 ${ini}</b></button>`) : pid ? `<small class="stt a">${ic('auto')}火力 ${v}%</small>` : n ? `<small class="stt a">${ic('auto')}${mmss(n[0] - m.t)} 後 → ${n[2]}</small>` : id === 'heat' && v === 0 && can ? '<small class="stt">點火要現場確認</small>' : play ? '<small class="stt">沒有下一步</small>' : nxt(id) ? `<small class="stt">${nxt(id)}</small>` : ''
+    const st = c.log && dr ? (dr.out ? '<small class="stt w">放手取消</small>' : '') : c.log && can && s.logged && s.logged.id === id && s.logged.left > 0 && s.logged.m === m ? `<button class="zr ud" data-act="unlog" aria-label="復原${LBL[id]} ${s.logged.v}${U}"><b>復原 ${s.logged.v}</b></button>` : zr ? `<button class="zr" data-act="zero:${id}" aria-label="${low}，再按一次確認"><small>再按一次</small><b>${low}</b></button>` : ud ? `<button class="zr ud" data-act="revert:${id}" aria-label="復原${LBL[id]} ${ud.v}${U}"><small>${sent != null ? '設定中' : '已到位'}</small><b>復原 ${ud.v}</b></button>` : !fresh ? '' : held(id) ? '<small class="stt w">等機台確認</small>' : dr ? `<small class="stt w">${dr.out ? '放手取消' : dr.v === lo ? '放手後再確認' : dr.top ? `一次最多 +${Math.round((hi - lo) * 0.2)}` : '放手送出'}</small>` : sent != null ? '<small class="stt w">設定中</small>' : off != null ? `<small class="stt e">設 ${off}，讀回 ${v}</small>` : ok ? `<small class="stt o">${ic('ok')}已到位</small>`
+      : ini != null && !pid ? (ini === v ? `<small class="stt o" aria-label="和起始設定一致">${ic('ok')}入豆 ${ini}</small>` : `<button class="zr ini1" data-act="init:${id}" aria-label="${LBL[id]}帶入起始設定 ${ini}${U}"><b>帶入 ${ini}</b></button>`) : pid ? `<small class="stt a">${ic('auto')}火力 ${v}%</small>` : n ? `<small class="stt a">${ic('auto')}${mmss(n[0] - m.t)} 後 → ${n[2]}</small>` : id === 'heat' && v === 0 && can && !c.log ? '<small class="stt">點火要現場確認</small>' : play ? '<small class="stt">沒有下一步</small>' : nxt(id) ? `<small class="stt">${nxt(id)}</small>` : ''
     const pm = (d) => (!can || pid && a.follow ? '' : pid ? `<button class="pm" data-act="auto:sv:${d}" aria-label="目標${d > 0 ? '加' : '減'} 1 度">${d > 0 ? '+' : '−'}1</button>` : `<button class="pm" data-act="adj:${id}:${d * step}" ${held(id) ? 'disabled' : ''} aria-label="${LBL[id]}${d > 0 ? '加' : '減'} ${step}">${d > 0 ? '+' : '−'}${step}</button>`)
     const gap = pid && fresh ? m.bt - sv : 0, lab = pid ? `${a.follow ? '參考' : '目標'}${fresh ? `<em class="df" aria-label="豆溫比目標${gap < 0 ? '低' : '高'} ${Math.abs(gap).toFixed(1)} 度">差 ${gap < -0.05 ? '−' : gap > 0.05 ? '+' : ''}${Math.abs(gap).toFixed(1)}</em>` : ''}` : LBL[id], shown = want != null ? want : v
     const body = !fresh ? '<b>—</b>' : pid ? `<b aria-label="${sv} 度">${num(sv)}</b><i>°</i>` : `<b aria-label="${shown}${U}">${num(shown)}</b>${unit}`
-    const act = pid ? 'sheet:auto:pid' : `sheet:value:${id}`, cls = `ctl ${id}${can ? '' : ' ro'}${pid ? ' pid' : ''}${play ? ' play' : ''}${dr ? ' drag' : ''}${want != null ? ' set' : ''}`
+    const act = pid ? 'sheet:auto:pid' : `sheet:value:${id}`, cls = `ctl ${id}${can ? '' : ' ro'}${c.log ? ' log' : ''}${pid ? ' pid' : ''}${play ? ' play' : ''}${dr ? ' drag' : ''}${want != null ? ' set' : ''}`
     const Tag = can ? ['button', ` data-act="${act}" aria-label="${pid ? `目標 ${sv} 度` : `${LBL[id]} ${v}${U}`}，輸入數值"`] : ['div', '']
     const drag = can && !pid && !held(id) ? ` data-drag="${id}"` : ''
     const p = fresh ? pct(v) : 0, w = want == null ? null : pct(want)
-    return `<div class="${cls}">${pm(-1)}<div class="trk"${drag}><i class="fl0${p > 5 && p < 40 ? ' lo' : ''}" style="width:${p}%"></i>${w != null ? `<i class="gh" style="left:${Math.min(p, w)}%;width:${Math.abs(w - p)}%"></i>` : ''}${rv != null && !pid ? `<i class="tk" style="left:${pct(rv)}%" title="參考 ${rv}${U}"></i>` : ''}<${Tag[0]} class="vb"${Tag[1]}><label>${lab}</label><span>${body}</span></${Tag[0]}>${st}</div>${pm(1)}</div>`
+    return `<div class="${cls}">${pm(-1)}<div class="trk"${drag}><i class="fl0${p > 5 && p < 40 ? ' lo' : ''}" style="width:${p}%"></i>${w != null ? `<i class="gh" style="left:${Math.min(p, w)}%;width:${Math.abs(w - p)}%"></i>` : ''}${rv != null && !pid ? `<i class="tk" style="left:${pct(rv)}%" title="參考 ${rv}${U}"></i>` : ''}<${Tag[0]} class="vb"${Tag[1]}><label>${c.log ? ic('pen') : ''}${lab}</label><span>${body}</span></${Tag[0]}>${st}</div>${pm(1)}</div>`
   }
 
   // 拖曳：橫移超過 24 px 才接手；離螢幕邊 32 px 內起手不算；從原值相對移動，不會跳；一次最多加範圍的兩成，往下不限；手指拖離 72 px 取消；放手才送
@@ -1147,16 +1158,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
   const START = 24, UP = 0.2, KEEP = 5000
   const wire = (host, get) => {
     let g = null
-    const end = (send) => { if (!g) return; const { s, set, paint, rng } = get(), q = g; g = null; if (!q.on) { if (q.far > 10) host.__eat = performance.now() + 350; return } const d = s.drag; s.drag = null; q.eat = performance.now(); host.__eat = q.eat + 350; if (send && d && !d.out && d.v !== q.v0) { if (d.v === rng(q.id).lo) { const z = s.zero = { id: q.id }; setTimeout(() => { if (s.zero === z) { s.zero = null; paint() } }, KEEP) } else set(q.id, d.v, true) } paint() }
+    const end = (send) => { if (!g) return; const { s, set, paint, rng , log } = get(), q = g; g = null; if (!q.on) { if (q.far > 10) host.__eat = performance.now() + 350; return } const d = s.drag; s.drag = null; q.eat = performance.now(); host.__eat = q.eat + 350; if (send && d && !d.out && d.v !== q.v0) { if (d.v === rng(q.id).lo && !log(q.id)) { const z = s.zero = { id: q.id }; setTimeout(() => { if (s.zero === z) { s.zero = null; paint() } }, KEEP) } else set(q.id, d.v, true) } paint() }
     host.addEventListener('pointerdown', (e) => {
       const t = e.target.closest && e.target.closest('[data-drag]'); if (g) { end(false); return } if (!t || e.button) return
       const r = host.getBoundingClientRect(), z = r.width / host.clientWidth || 1; if ((e.clientX - r.left) / z < 32 || (r.right - e.clientX) / z < 32) return
       const { s, val, paint } = get(); if (s.zero && s.zero.id !== t.dataset.drag) { s.zero = null; paint() } const now = s.sent[t.dataset.drag] ?? val(t.dataset.drag); g = { far: 0, id: t.dataset.drag, x: e.clientX, y: e.clientY, p: e.pointerId, z, w: t.clientWidth, v0: now }
     })
     addEventListener('pointermove', (e) => {
-      if (!g || e.pointerId !== g.p) return; const dx = (e.clientX - g.x) / g.z, dy = (e.clientY - g.y) / g.z, { s, paint, rng } = get(), { lo, hi, step } = rng(g.id); g.far = Math.max(g.far, Math.hypot(dx, dy))
+      if (!g || e.pointerId !== g.p) return; const dx = (e.clientX - g.x) / g.z, dy = (e.clientY - g.y) / g.z, { s, paint, rng, log } = get(), { lo, hi, step } = rng(g.id); g.far = Math.max(g.far, Math.hypot(dx, dy))
       if (!g.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { g = null; return } if (Math.abs(dx) < START) return; g.on = true; g.x += Math.sign(dx) * START * g.z; s.zero = null; return }
-      const cap = Math.min(hi, g.v0 + UP * (hi - lo)), raw = g.v0 + dx / g.w * (hi - lo), v = Math.max(lo, Math.min(Math.floor(cap / step) * step, Math.round(raw / step) * step)), top = cap < hi && raw >= cap, out = Math.abs(dy) > 72
+      const cap = log(g.id) ? hi : Math.min(hi, g.v0 + UP * (hi - lo)), raw = g.v0 + dx / g.w * (hi - lo), v = Math.max(lo, Math.min(Math.floor(cap / step) * step, Math.round(raw / step) * step)), top = cap < hi && raw >= cap, out = Math.abs(dy) > 72
       if (!s.drag || s.drag.v !== v || s.drag.out !== out || s.drag.top !== top) { s.drag = { id: g.id, v: out ? g.v0 : v, out, top }; paint() }
     })
     addEventListener('pointerup', (e) => { if (g && e.pointerId === g.p) end(true) }); addEventListener('pointercancel', () => end(false))
@@ -1184,8 +1195,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`)
   const LBL = { heat: '火力', air: '風量', drum: '轉速' }, First = globalThis.RoastioDockFirst
   // 每支滑桿的範圍、單位、一格多少。實作從 state.controls[] 的 min、max、unit 拿，不可寫死；一格：% 是 5，rpm 是 1
+  // 機台能力：ctl 程式可控、log 手動記錄（只記時間與數值，不送指令）、no 沒有。沒設定的當成可控。監看機型另外用 s.ro
+  const cap = (o, id) => (o.cap && o.cap[id]) || 'ctl', DOOR = { 冷卻盤: 'cool' }
   const RNG = { heat: { lo: 0, hi: 100, step: 5, unit: '%' }, air: { lo: 0, hi: 100, step: 5, unit: '%' }, drum: { lo: 30, hi: 90, step: 1, unit: 'rpm' } }, rng = (id) => RNG[id], cur = (m, id) => (id === 'heat' ? m.heat : id === 'air' ? m.air_ : m.drumRpm)
-  const MARKS = ['DRY', 'FCs', 'FCe', 'SCs', 'DROP'], OTHER = '吧台平板', DOORS = ['入豆門', '出豆門', '冷卻盤']
+  const MARKS = ['DRY', 'FCs', 'FCe', 'SCs', 'DROP'], OTHER = '吧台平板', DOORS = ['冷卻盤'] // 入豆、出豆就是大鍵，不另外放一顆
 
   // 圖示：自繪，24 格線條
   const P = {
@@ -1209,13 +1222,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
     const gap = id === 'cool' || id === 'wait' || id === 'done', old = run({ seed: 11, mass: 1.025, dropAt: 592 }, gap ? 592 : AT[id] ?? 415)
     const m = id === 'off' || id === 'pre' ? preheat(id === 'off' ? 0 : 560) : gap ? runGap(old, id === 'cool' ? 28 : id === 'done' ? 96 : 186, 5, [[0, 'heat', 15], [115, 'heat', 70], [205, 'heat', 60]]) : old
     const memo = gap || id === 'crack' || id === 'dev' ? [{ t: 262, s: '聞到麵包香' }] : []
-    return { m, off: id === 'off', peek: { k: id === 'cool' ? 'last' : 'gap', man: false }, done: id === 'done', back: gap ? old : null, marked: null, cool: 0, sent: {}, stop: null, stopAge: 0, onsite: null, sheet: null, far: false, nod: {}, by: {}, memo: gap ? [] : memo, nod0: {}, by0: {}, memo0: gap ? memo : [], v: newView() }
+    return { m, off: id === 'off', peek: { k: id === 'cool' ? 'last' : 'gap', man: false }, done: id === 'done', back: gap ? old : null, marked: null, lock: 0, sent: {}, stop: null, stopAge: 0, onsite: null, sheet: null, far: false, nod: {}, by: {}, memo: gap ? [] : memo, nod0: {}, by0: {}, memo0: gap ? memo : [], v: newView() }
   }
   const stage = (m) => (m.pre ? 'pre' : m.ev.CHARGE == null ? 'gap' : 'roast')
   const nextEv = (m, free, fresh) => { // 最可能的下一個；接近一爆時就算沒標轉黃也直接給一爆
     if (m.ev.CHARGE == null) return 'CHARGE'
     if (m.ev.FCs != null) return 'DROP'
-    if (m.ev.DRY == null && !(fresh && m.bt > 187 || !free && m.t > REF.ev.FCs - 60)) return 'DRY'
+    if (m.ev.DRY == null && !(fresh && m.t > 180 && m.bt > 187 || !free && m.t > REF.ev.FCs - 60)) return 'DRY'
     return 'FCs'
   }
   // 和參考差幾秒：同一個 BT，參考是第幾秒到的。最近 5 秒平均。一爆後 RoR 低，1 度就是十幾秒，不再換算
@@ -1287,13 +1300,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
     else if (s.stop && !fresh) bans.push(['bad stopb', 'off', '關火已送出，無法確認', '到機台看火力；緊急請按機台急停'])
     else if (s.stop && (m.heat > 0 || s.stopAge < 10)) bans.push([m.heat > 0 ? 'warn stopb' : 'ok stopb', 'off', m.heat > 0 ? `關火已送出，讀值仍 ${m.heat}%` : '火力 0%', NOT])
     if (s.net === false) bans.push(['bad', 'cut', '閘道離線，溫度不明', wait ? `${wait} 筆標記待送` : ago])
-    else if (s.link === 'restart') bans.push(['bad', 'cut', '控制程式重啟中，溫度不明', '正在關火；確認前請到現場看火力'])
+    else if (s.link === 'restart') bans.push(['bad', 'cut', '控制程式重啟中，溫度不明', stops ? '正在關火；確認前請到現場看火力' : '請到現場看火力'])
     else if (s.link === 'down') bans.push(['bad', 'cut', '機台斷線，溫度不明', ago])
     else if (s.link === 'stale') bans.push(['warn', 'clock', '讀值延遲，溫度不明', `${m.t - s.dead} 秒`])
     if (s.alarm) bans.push(['bad', 'warn', s.alarm, '', '<button class="btn" data-act="ack">確認</button>'])
     if (s.auto && gap && s.back && m.ev.CHARGE == null && m.t < 400) bans.push(['warn', 'auto', `已出豆，${Auto.NAME[s.auto.k]}仍在運作`, '', mine ? '<button class="btn" data-act="auto:man">切回手動</button>' : ''])
     if (s.msg) bans.push([s.msg.c, s.msg.c === 'info' ? 'ok' : 'warn', s.msg.t, s.msg.d, s.msg.ack ? '<button class="btn" data-act="msg">知道了</button>' : s.msg.retry && mine ? '<button class="btn" data-act="auto:man">再試一次</button>' : ''])
-    if (s.onsite) bans.push(['warn', 'hand', `到機台按確認 ${s.onsite.left}s`, s.onsite.auto ? Auto.label(s, s.onsite.auto, REF) : s.onsite.door || (s.onsite.take ? '接手控制權' : `${LBL[s.onsite.id || 'heat']} ${s.onsite.v}${rng(s.onsite.id || 'heat').unit}`)])
+    if (s.onsite) bans.push(['warn', 'hand', `到機台按確認 ${s.onsite.left}s`, s.onsite.auto ? Auto.label(s, s.onsite.auto, REF) : s.onsite.door || s.onsite.mark && EV[s.onsite.mark] || (s.onsite.take ? '接手控制權' : `${LBL[s.onsite.id || 'heat']} ${s.onsite.v}${rng(s.onsite.id || 'heat').unit}`)])
     const ban = bans.length ? `<div class="bans has${bans.length > 1 ? " n2" : ""}">${bans.slice(0, 2).map((b) => `<div class="ban ${b[0]}${b[4] ? ' act' : ''}${b[3] ? '' : ' one'}" role="${b[0].startsWith('bad') ? 'alert' : 'status'}">${ic(b[1])}<b>${b[2]}</b><span>${b[3]}</span>${b[4] || ''}</div>`).join('')}${bans.length > 2 ? `<div class="ban more">另有 ${bans.length - 2} 則</div>` : ''}</div>` : '<div class="bans"></div>'
 
     // 火力、風量。大字永遠是回讀值；送出的值用箭頭接在後面
@@ -1301,36 +1314,39 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
     const at0 = (id) => { const g = REF.steps.filter((q) => q[1] === id && q[0] <= 0).pop()[2]; return g === val(id) ? '' : `入豆 → ${g}` }
     const nxt = (id) => { const p = src && src.steps.find((q) => q[1] === id && q[0] > Math.max(m.t, 0)); return p ? `${mmss(p[0])} → ${p[2]}` : idle && !free ? at0(id) : '' }
 
-    const C = { s, m, free, mine, watch, nobody, OTHER, ic, sh, ref: REF, can, fresh, val, nxt, held, A: Auto, LBL, idle, rng }, ctlx = (id) => Ctl.ctl(id, C), md = !done ? Auto.strip(C, slim) : ''
+    const C = { s, m, free, mine, watch, nobody, OTHER, ic, sh, ref: REF, can, fresh, val, nxt, held, A: Auto, LBL, idle, rng }, logs = (id) => cap(o, id) === 'log', canLog = mine && !s.off, ctlx = (id) => Ctl.ctl(id, logs(id) ? { ...C, log: true, can: canLog, fresh: !s.off } : C), md = !done && cap(o, 'heat') === 'ctl' ? Auto.strip(C, slim) : ''
+    const doors = DOORS.filter((d) => cap(o, DOOR[d]) !== 'no'), doorBtn = (d) => (logs(DOOR[d]) ? `<button class="btn log" data-act="note:${d}" ${canLog ? '' : 'disabled'}>${ic('pen')}${d}</button>` : `<button class="btn" data-act="door:${d}" ${can ? '' : 'disabled'}>${d}</button>`)
     // 第一層：平板全部放；手機直放照使用者的選擇（放不下的收進「其他」）；橫放照同一個順序，夠高放三條
     const ed = s.edit, on1 = First.load(o), shown = ed ? ed.a : slim ? o.try1 || First.fit(on1, o.room) : phone ? [] : on1, autoOn = s.auto || s.onsite && s.onsite.auto
     const sl = slim ? First.of(shown, 's') : phone ? First.of(on1, 's').slice(0, o.tall1 ? 3 : 2) : First.of(shown, 's'), offS = First.of(First.have(o), 's').filter((id) => !sl.includes(id))
 
-    // 事件列：一按就標；標過的顯示時間與溫度，再點是修改；剛標的那顆就是復原
+    // 事件列：一按就標；標過的顯示時間與溫度，再點是修改；復原在大鍵上方
     const T = rec ? { m: rec, by: {}, nod: {}, memo: [] } : done ? { m: s.back, by: s.by0, nod: s.nod0, memo: s.memo0 } : pk ? { m: s.back, by: s.by0, nod: s.nod0, memo: s.memo } : { m, by: s.by, nod: s.nod, memo: s.memo }
-    const who = (q) => (T.by[q] && T.by[q] !== 'me' ? T.by[q] : ''), okMark = (q) => mine || !['CHARGE', 'DROP'].includes(q), okEdit = (q) => mine || T.by[q] === 'me', mk = s.marked, just = (q) => mk && mk.e === q && mk.src === 'cell' && mk.left > 0
+    const who = (q) => (T.by[q] && T.by[q] !== 'me' ? T.by[q] : ''), okMark = (q) => mine || !['CHARGE', 'DROP'].includes(q), okEdit = (q) => mine || T.by[q] === 'me', mk = s.marked
     const cref = free ? null : done && s.cmp || REF
     const ec = (q) => {
       const t = T.m.ev[q]
-      if (t == null) return `<button class="ec" data-act="cell:${q}" ${done || !okMark(q) ? 'disabled' : ''} aria-label="標記${EV[q]}"><b>${q === 'FCe' && phone ? '一爆<br>結束' : EV[q]}</b></button>`
-      if (just(q)) return `<button class="ec just" data-act="cell:${q}" aria-label="復原${EV[q]}"><small>${mmss(t)}</small><b>復原</b></button>`
+      if (t == null) return `<button class="ec" data-act="cell:${q}" ${done || !okMark(q) ? 'disabled' : ''} aria-label="${EV[q]}"><b>${q === 'FCe' && phone ? '一爆<br>結束' : EV[q]}</b></button>`
       return `<button class="ec on" data-act="cell:${q}" aria-label="${EV[q]}，已標 ${mmss(t)}，修改"><b>${EV[q]}</b><small>${ic(who(q) ? 'person' : 'ok')}已標</small></button>` // 時間、溫度標在圖上那一點
     }
     const quick = phone ? '' : o.quick.slice(0, 2).map((t, i) => `<button class="qk" data-act="memo:${i}">${esc(t)}</button>`).join('')
     const evs = idle && !done ? '' : `<section class="evr" aria-label="事件與備註"><button class="nt" data-act="sheet:memo">${ic('pen')}<span>備註${T.memo.length ? ` ${T.memo.length}` : ''}</span></button>${done ? '' : quick}<i class="vl"></i>${MARKS.filter((q) => q !== 'DROP' || !phone || done || !dev).map(ec).join('')}</section>`
 
-    const mkd = ['CHARGE', ...MARKS].filter((q) => T.m.ev[q] != null && !just(q))
-    // 操作列。左邊兩顆的位置與功能永遠不變；標記與復原都在右邊那一塊
-    const stop = s.ro ? '<div class="stop no">關火請<br>到機台</div>' : `<button class="stop" data-act="stop" aria-label="關火：只把火力歸零，風量與滾筒不停。不是急停">${ic('off')}<b>關火</b></button>`
-    const doorb = port ? `<button class="evb" data-act="sheet:more" aria-label="其他：${idle ? '機台' : '標記、備註、機台'}">${ic('dots')}<span>其他</span></button>` : watch || s.ro ? '<i class="nodoor"></i>' : phone ? `<button class="evb" data-act="sheet:doors">${ic('hand')}<span>機台</span></button>` : `<div class="mach">${DOORS.filter((d) => shown.includes(d)).sort((a, b) => shown.indexOf(a) - shown.indexOf(b)).map((d) => ed ? First.tile(ed, d, `<button class="btn">${d}</button>`) : `<button class="btn" data-act="door:${d}" ${can ? '' : 'disabled'}>${d}</button>`).join('')}</div>`
-    const undoable = mk && (mk.e === 'DROP' ? gap && m.t <= 60 : mk.left > 0 && (mk.src === 'go' || mk.e === 'CHARGE'))
+    const mkd = ['CHARGE', ...MARKS].filter((q) => T.m.ev[q] != null)
+    // 操作列。左邊兩顆的位置與功能永遠不變；右邊是下一步，復原浮在它上面
+    const stops = !s.ro && cap(o, 'heat') === 'ctl' // 程式關不了火就沒有關火鍵：同一個位置只寫到機台關火，不是按鈕，不用紅色
+    const stop = !stops ? '<div class="stop no" role="note">到機台<br>關火</div>' : `<button class="stop" data-act="stop" aria-label="關火：只把火力歸零，風量與滾筒不停。不是急停">${ic('off')}<b>關火</b></button>`
+    const doorb = port ? `<button class="evb" data-act="sheet:more" aria-label="其他">${ic('dots')}<span>其他</span></button>` : watch || s.ro || !phone && !doors.length || phone && !doors.length && !offS.length ? '<i class="nodoor"></i>' : phone ? `<button class="evb" data-act="sheet:doors">${ic('hand')}<span>機台</span></button>` : `<div class="mach">${doors.filter((d) => shown.includes(d)).map((d) => ed ? First.tile(ed, d, doorBtn(d)) : doorBtn(d)).join('')}</div>`
+    // 大鍵只寫下一步。機台有入豆、出豆控制就直接操作並記時間；沒有就只記時間，上方浮一條可以復原，幾秒後消失
+    const undoable0 = mk && !mk.hw && mk.left > 0 && !ed
+    const drives = cap(o, ne) === 'ctl' && !s.ro, lg1 = !ed && !undoable0 && s.logged && !LBL[s.logged.id] && s.logged.left > 0 ? s.logged : null, undoable = undoable0, hold1 = s.onsite && s.onsite.mark === ne
     const go = s.off ? '<button class="go" data-act="on">開始讀值</button>'
-      : undoable ? `<button class="go un" data-act="${mk.arm > 0 ? 'hush' : 'undo'}" aria-label="復原${EV[mk.e]}"><b>復原${EV[mk.e]}</b><small>${mk.at}${mk.nodata ? `・${s.net === false ? '待補送，' : ''}溫度不明` : ''}</small></button>`
-      : s.cool > 0 ? '<button class="go un" data-act="hush"><b>已復原</b></button>'
       : s.link === 'restart' ? '<div class="go dis"><span>控制程式重啟中</span></div>'
-      : !okMark(ne) ? `<div class="go dis"><span>${watch ? '入豆、出豆請用 App 標' : nobody ? '沒有人控制' : `${OTHER}控制中`}</span></div>`
-      : `<button class="go" data-act="mark:${ne}"><span>標記${EV[ne]}</span>${rm && ne === 'DROP' && (rm.soon || rm.due) ? `<small class="rmg">${rm.txt}</small>` : !fresh ? '<small>只記時間</small>' : rd && rd.status === 'ready' && ne === 'CHARGE' ? '<small>可以入豆</small>' : !idle && !free ? `<small>參考 ${mmss(REF.ev[ne])}</small>` : ''}</button>`
-    const full = s.full && !s.far && !s.off, land = phone && o.land, acts = `<footer class="acts">${stop}${doorb}${land ? evs : ''}${go}</footer>`
+      : !okMark(ne) ? `<div class="go dis"><span>${watch ? '只能監看' : nobody ? '沒有人控制' : `${OTHER}控制中`}</span></div>`
+      : hold1 ? `<div class="go dis"><span>${EV[ne]}</span></div>`
+      : `<button class="go${s.lock > 0 ? ' lk' : ''}" data-act="mark:${ne}" ${s.lock > 0 ? 'aria-disabled="true"' : ''}><span>${EV[ne]}</span>${drives && !fresh && ['CHARGE', 'DROP'].includes(ne) ? '<small>只記時間</small>' : ''}</button>`
+    const strip = undoable ? `<div class="uz" role="status"><span>${EV[mk.e]} <b>${mk.at}</b></span><button data-act="undo:${mk.e}">復原</button></div>` : lg1 ? `<div class="uz" role="status"><span>${lg1.id} <b>${lg1.at}</b></span><button data-act="unlog">復原</button></div>` : ''
+    const full = s.full && !s.far && !s.off, land = phone && o.land, acts = `<footer class="acts">${stop}${doorb}${land ? evs : ''}${go}${strip}</footer>`
 
     // 圖卡：快速檔固定在圖下（平板在標題列）；離開現在時，圖例的位置換成「回到現在」
     const V = s.v, off = V.pick === 'free' || Object.keys(V.y).length || V.focus, on = V.pick === 'free' || Object.keys(V.y).length ? '' : V.pick || (dev && !done ? '5' : 'all')
@@ -1343,10 +1359,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
     if (V.cur != null) {
       const M = T.m, q = M.at(V.cur), dead = !old && s.dead && V.cur >= s.dead, rr = rec ? null : done ? cref : pk ? (free ? null : REF) : gap ? LASTGAP : free || pre ? null : REF, r = rr && V.cur <= rr.t ? rr.at(V.cur) : null
       const set = (z, id) => { const g = z.steps.filter((p) => p[1] === id && p[0] <= V.cur).pop(); return g && g[2] }, D = (a, b, d) => (a == null || b == null || dead ? '' : `<em>${sgn(a - b, d)}</em>`), I = (c, n, a, b, u, f, d) => `<span><i class="${c}"></i>${n} <b>${dead ? '—' : f(a)}</b><u>${u}</u>${D(a, b, d)}</span>`
-      read = `<section class="read" role="status"><b class="t">${mmss(V.cur)}</b>${I('bt', '豆溫', q.bt, r && r.bt, '°C', f1, 1)}${I('et', '排氣溫', q.et, r && r.et, '°C', f0, 0)}${I('rr', 'RoR', q.ror, r && r.ror, '°C/分', f1, 1)}${I('hl', '火力', set(M, 'heat'), r && set(rr, 'heat'), '%', f0, 0)}${I('al', '風量', set(M, 'air'), r && set(rr, 'air'), '%', f0, 0)}</section>${!done && !idle && MARKS.some((k) => e[k] == null) ? `<button class="mkh${o.gx && o.gx(V.cur) ? ' l' : ''}" data-act="sheet:markat">在這裡標記…</button>` : ''}`
+      read = `<section class="read" role="status"><b class="t">${mmss(V.cur)}</b>${I('bt', '豆溫', q.bt, r && r.bt, '°C', f1, 1)}${I('et', '排氣溫', q.et, r && r.et, '°C', f0, 0)}${I('rr', 'RoR', q.ror, r && r.ror, '°C/分', f1, 1)}${cap(o, 'heat') === 'no' ? '' : I('hl', '火力', set(M, 'heat'), r && set(rr, 'heat'), '%', f0, 0)}${cap(o, 'air') === 'no' ? '' : I('al', '風量', set(M, 'air'), r && set(rr, 'air'), '%', f0, 0)}</section>${!done && !idle && MARKS.some((k) => e[k] == null) ? `<button class="mkh${o.gx && o.gx(V.cur) ? ' l' : ''}" data-act="sheet:markat">補標…</button>` : ''}`
     }
     // 圖的兩個角落（手機）：左上看多長、右上全畫面，蓋在兩側刻度欄的頂端，不壓到曲線。切換列只在自動／重播時，或使用者要它常駐時才佔一列
-    const corner = phone && !full && !rec && !done && !s.off, mdRow = slim && !ed && (autoOn && !shown.includes('md') || !!o.try1 && !o.try1.includes('md'))
+    const corner = phone && !full && !rec && !done && !s.off, mdRow = slim && !ed && (autoOn && !shown.includes('md') || !!md && !!o.try1 && !o.try1.includes('md'))
     const swap = gap && s.back && !done, sw = swap ? `<div class="zs sw" role="group" aria-label="看哪一張圖">${[['last', '上鍋'], ['gap', '鍋間']].map(([k, n]) => `<button data-act="show:${k}" aria-pressed="${pk === (k === 'last')}"><span>${n}</span></button>`).join('')}</div>` : ''
     const sw1 = `<button class="rk sw1" data-act="show:${pk ? 'gap' : 'last'}" aria-label="${pk ? '現在是剛烘完的曲線，按了換成鍋間圖' : '現在是鍋間圖，按了換成剛烘完的曲線'}"><span>${ic('swap')}${pk ? '鍋間' : '上鍋'}</span></button>`
     const rk = corner && off ? `<button class="rk${gone && !old ? ' go2' : ''}" data-act="view:auto" aria-label="${gone && !old ? '回到現在' : '還原看的範圍'}"><span>${gone && !old ? '現在' : '還原'}</span></button>` : `<button class="rk" data-act="view:next" aria-label="看多長：現在是${{ all: idle ? '全部' : '整鍋', 5: '5 分', 2: '2 分' }[on]}，按一下換下一檔"><span>${{ all: idle ? '全部' : '整鍋', 5: '5 分', 2: '2 分' }[on]}</span></button>`
@@ -1372,11 +1388,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
     if (done && full) body = `${ban}<main class="fl"><header class="fhd four">${res.map((r) => cell('', r[0], r[1], r[2] || '')).join('')}</header>${plot}</main>${acts}`
     else if (done) body = `${top}${ban}<main class="${phone ? 'ph' : 't1'} dn">${phone ? '' : '<div class="mc">'}<section class="nb four">${res.map((r) => cell('', r[0], r[1], r[2] || '')).join('')}</section>${plot}${land ? '' : evs}${phone ? wt : `</div><aside class="sc"><section class="card pad grow">${wt}${memos()}</section></aside>`}</main>${acts}`
     else if (full) body = `${ban}<main class="fl"><header class="fhd${ltag ? ' hc' : ''}">${N.bt}${N.ror}${N.time}${phone ? (dev ? `<section class="r2 fr2">${devs}</section>` : '') : more}${status}</header>${rdb}${plot}</main>${acts}`
-    else if (s.far) body = `${ban}<main class="far" data-act="far">${N.bt}${idle ? '' : N.ror}<div class="fr">${dev ? N.dev + N.dtr : N.time}${N.heat}</div>${rdb}</main>${acts}`
+    else if (s.far) body = `${ban}<main class="far" data-act="far">${N.bt}${idle ? '' : N.ror}<div class="fr">${dev ? N.dev + N.dtr : N.time}${cap(o, 'heat') === 'no' ? '' : N.heat}</div>${rdb}</main>${acts}`
     else if (phone) {
       const line = pk && slim && !ed && R0 ? it('剛烘完', mmss(R0.t), R0.bt == null ? '' : `<em>${f0(R0.bt)}°</em>`) + (R0.dev == null ? '' : it('發展', mmss(R0.dev)) + it('DTR', `${R0.dtr.toFixed(1)}%`)) : dev ? devs : '' // 只有一爆後才有這一行；其他時間與溫度都在圖上
       if (slim) {
-        const bt = (id) => (DOORS.includes(id) ? `<button class="btn" data-act="door:${id}" ${can ? '' : 'disabled'}>${id}</button>` : id === 'memo' ? `<button class="btn" data-act="sheet:memo">備註${T.memo.length ? ` ${T.memo.length}` : ''}</button>` : idle ? `<button class="ec" disabled><b>${id === 'FCe' ? '一爆<br>結束' : EV[id]}</b></button>` : ec(id))
+        const bt = (id) => (DOORS.includes(id) ? doorBtn(id) : id === 'memo' ? `<button class="btn" data-act="sheet:memo">備註${T.memo.length ? ` ${T.memo.length}` : ''}</button>` : idle ? `<button class="ec" disabled><b>${id === 'FCe' ? '一爆<br>結束' : EV[id]}</b></button>` : ec(id))
         const one = (id) => { const h = id === 'md' ? Auto.strip(C, true) : First.of([id], 's').length ? ctlx(id) : bt(id); return ed ? First.tile(ed, id, h) : h }, ctls = First.flow(shown, one)
         body = `${top}${ban}<main class="ph"><section class="nb" data-act="far">${N.bt}${N.ror}${N.time}</section>${line ? `<section class="r2">${line}</section>` : ''}${ed || pk && rd && rd.early ? '' : rdb}${plot}<section data-key="ctls" class="ctls">${ctls}</section>${ed ? First.drawer(o, ed) : ''}</main>${acts}`
       } else body = `${top}${ban}<main class="ph"><section class="nb" ${s.off ? '' : 'data-act="far"'}>${N.bt}${N.ror}${N.time}</section>${line ? `<section class="r2">${line}</section>` : ''}${rdb}${plot}<section data-key="ctls" class="ctls">${land ? '' : md}${sl.map(ctlx).join('')}</section>${land ? '' : evs + last}</main>${land && idle ? acts.replace(go, last + go) : acts}`
@@ -1384,11 +1400,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
       let list = ''
       if (gap) list = `<table class="evs"><thead><tr><th>上鍋</th><td></td>${free ? '' : '<td>對參考</td>'}</tr></thead><tbody>${res.map((r) => `<tr><th>${r[0]}</th><td>${r[1]}</td>${free ? '' : `<td>${r[2] || ''}</td>`}</tr>`).join('')}</tbody></table><button class="btn" data-act="done">看上鍋</button>`
       else if (!pre && !free) { // 接下來：只放還沒發生的火力與風量；事件在圖上
-        const rows = [...REF.steps.filter((q) => (q[1] !== 'drum' || o.drum !== false) && q[0] > Math.max(m.t, 0) && q[0] < REF.ev.DROP).map((q) => [q[0], `${LBL[q[1]]} ${q[2]}`, REF.at(q[0]).bt, q[1]])].sort((a, b) => a[0] - b[0])
+        const rows = [...REF.steps.filter((q) => cap(o, q[1]) !== 'no' && q[0] > Math.max(m.t, 0) && q[0] < REF.ev.DROP).map((q) => [q[0], `${LBL[q[1]]} ${q[2]}`, REF.at(q[0]).bt, q[1]])].sort((a, b) => a[0] - b[0])
         list = rows.length ? `<table class="evs"><thead><tr><th>參考，接下來</th><td>時間</td><td>BT</td></tr></thead><tbody>${rows.slice(0, 8).map((r) => `<tr class="${r[3]}"><th>${r[1]}</th><td>${mmss(r[0])}</td><td>${f0(r[2])}</td></tr>`).join('')}</tbody></table>` : ''
       }
-      const sens = `<div class="sens">${it('爐溫', v(m.drum + 12, f0))}${it('壓差', v(12.4 + m.noise * 3), '<i>Pa</i>')}${o.drum === false ? it('轉速', v(m.drumRpm, f0), '<i>rpm</i>') : ''}</div>`
-      body = `${top}${ban}<main class="t1"><div class="mc"><section class="nb">${N.bt}${N.ror}${N.time}${more}</section>${rdb}${plot}${evs}</div><aside class="sc"><section class="card pad">${md}${sl.map((id) => (ed ? First.tile(ed, id, ctlx(id)) : ctlx(id))).join('')}</section>${ed ? First.drawer(o, ed) : `<section class="card pad grow">${list}${memos()}${sens}</section>`}</aside></main>${acts}`
+      const sens = `<div class="sens">${it('爐溫', v(m.drum + 12, f0))}${it('壓差', v(12.4 + m.noise * 3), '<i>Pa</i>')}</div>`
+      body = `${top}${ban}<main class="t1"><div class="mc"><section class="nb">${N.bt}${N.ror}${N.time}${more}</section>${rdb}${plot}${evs}</div><aside class="sc"><section class="card pad"${md || sl.length || ed ? '' : ' hidden'}>${md}${sl.map((id) => (ed ? First.tile(ed, id, ctlx(id)) : ctlx(id))).join('')}</section>${ed ? First.drawer(o, ed) : `<section class="card pad grow">${list}${memos()}${sens}</section>`}</aside></main>${acts}`
     }
 
     // 面板
@@ -1400,13 +1416,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
         const t = T.m.ev[id], c = id === 'CHARGE', ed = okEdit(id) && !(c && old) && t != null, others = MARKS.some((q) => T.m.ev[q] != null)
         const room = c ? Math.min(m.t, ...MARKS.filter((q) => m.ev[q] != null).map((q) => m.ev[q])) - 1 : id === 'DROP' ? m.t : T.m.t - t, cx = c ? !others : id === 'DROP' ? m.t <= 60 : true
         const b = (d) => `<button class="pm" data-act="mv:${id}:${d}" ${ed && (d < 0 || room >= d) ? '' : 'disabled'} aria-label="${d < 0 ? '早' : '晚'} ${Math.abs(d)} 秒">${d < 0 ? '−' : '+'}${Math.abs(d)}s</button>`
-        sheet = t == null ? '' : sh(c ? `入豆時間・現在 ${mmss(T.m.ev.DROP ?? T.m.t)}` : `${EV[id]} ${mmss(t)}${T.nod[id] ? '' : `・${f1(T.m.at(t).bt)}°`}`, `<div class="fine f4">${[-5, -1, 1, 5].map(b).join('')}</div>${who(id) && !mine ? `<p class="fnote">${who(id)}標的，只有${who(id)}能改</p>` : ''}${cx ? `<button class="btn wide dl" data-act="undo:${id}" ${ed ? '' : 'disabled'}>取消${EV[id]}標記</button>` : c ? '<p class="fnote">要取消入豆，先取消後面的標記</p>' : ''}`)
+        sheet = t == null ? '' : sh(c ? `入豆時間・現在 ${mmss(T.m.ev.DROP ?? T.m.t)}` : `${EV[id]} ${mmss(t)}${T.nod[id] ? '' : `・${f1(T.m.at(t).bt)}°`}`, `<div class="fine f4">${[-5, -1, 1, 5].map(b).join('')}</div>${who(id) && !mine ? `<p class="fnote">${who(id)}標的</p>` : ''}${cx && !(T.m.hw && T.m.hw[id]) ? `<button class="btn wide dl" data-act="undo:${id}" ${ed ? '' : 'disabled'}>取消${EV[id]}</button>` : ''}`)
       }
-      if (k === 'markat') { const t = s.curAt, last = Math.max(...MARKS.map((q) => e[q] ?? 0)); sheet = sh(`標記在 ${mmss(t)}`, `<div class="mks">${MARKS.filter((q) => e[q] == null && q !== 'DROP').map((q) => `<button class="ec" data-act="markat:${q}"><b>${EV[q]}</b></button>`).join('')}</div><i class="dvl"></i><button class="btn wide dl" data-act="markat:DROP" ${okMark('DROP') && t > last ? '' : 'disabled'}>出豆</button>`) }
-      if (k === 'markdrop') sheet = sh('還沒標一爆，要標出豆？', `<p class="fnote" style="margin-top:0">會記在 ${mmss(s.curAt)}，之後是下一鍋的鍋間。</p><div class="fine"><button class="btn" data-act="close">還沒出豆</button><button class="btn dl" data-act="markat:DROP:ok">標記出豆</button></div>`)
+      if (k === 'markat') { const t = s.curAt, last = Math.max(...MARKS.map((q) => e[q] ?? 0)); sheet = sh(mmss(t), `<div class="mks">${MARKS.filter((q) => e[q] == null && q !== 'DROP').map((q) => `<button class="ec" data-act="markat:${q}"><b>${EV[q]}</b></button>`).join('')}</div><i class="dvl"></i><button class="btn wide dl" data-act="markat:DROP" ${okMark('DROP') && t > last ? '' : 'disabled'}>出豆</button>`) }
+      if (k === 'markdrop') sheet = sh(`還沒標一爆，${mmss(s.curAt)} 出豆？`, `<div class="fine"><button class="btn" data-act="close">取消</button><button class="btn dl" data-act="markat:DROP:ok">出豆</button></div>`)
       if (k === 'memo') sheet = sh(done ? '備註' : `備註 ${mmss(s.memoAt ?? m.t)}`, `${done ? '' : `<div class="qks">${o.quick.map((t, i) => `<button class="qk" data-act="memo:${i}">${esc(t)}</button>`).join('')}</div>`}${o.trial ? '' : `<div class="addq"><span class="inp"><input class="nin" maxlength="12" aria-label="自訂備註" placeholder="自訂備註"></span><button class="btn" data-act="memoadd">加入</button></div>`}${memos()}`)
-      if (k === 'drop') sheet = sh('還沒標一爆，要出豆？', `<p class="fnote" style="margin-top:0">會記在剛才按下的 ${mmss(s.dropT ?? m.t)}。</p><div class="fine"><button class="btn" data-act="close">還沒出豆</button><button class="btn dl" data-act="dropok">標記出豆</button></div>`)
-      if (k === 'doors') sheet = sh('機台', `${offS.length ? `<div class="ctls offs">${offS.map(ctlx).join('')}</div>` : ''}<div class="qks">${DOORS.map((d) => `<button class="btn" data-act="door:${d}" ${can ? '' : 'disabled'}>${d}</button>`).join('')}</div><p class="fnote">送出後要在機台按確認</p>`)
+      if (k === 'drop') sheet = sh('還沒標一爆，要出豆？', `<div class="fine"><button class="btn" data-act="close">取消</button><button class="btn dl" data-act="dropok">出豆</button></div>`)
+      if (k === 'gate') sheet = sh(`${e.FCs == null ? '還沒標一爆，要' : ''}出豆？`, '<div class="fine"><button class="btn" data-act="close">取消</button><button class="btn pri" data-act="gateok">出豆</button></div>')
+      if (k === 'doors') sheet = sh('機台', `${offS.length ? `<div class="ctls offs">${offS.map(ctlx).join('')}</div>` : ''}<div class="qks">${doors.map(doorBtn).join('')}</div>`)
       if (k === 'target') sheet = Remind.sheet('target', o, sh, { fcs: dev }); if (k === 'ready') sheet = Remind.sheet('ready', o, sh, { aim: aim(o), from: aimFrom(o), now: phone ? Remind.items(rd) : '' })
       const line = (r) => `${mmss(r.ev.DROP)}・${f0(r.at(r.ev.DROP).bt)}°・${sum(r).dtr.toFixed(1)}%`, sel = (r) => !free && r === (done ? cref : REF)
       const refs = (i) => BEANS[i][1].map((r, j) => `<button data-act="ref:${i}:${j}" aria-pressed="${sel(r)}"><b>${r.date}</b><span>${line(r)}</span></button>`).join('') + (done ? '' : `<button data-act="ref:${i}:x" aria-pressed="${!!free && BEANS[i][0] === o.name}"><b>不用參考</b><span>自由烘</span></button>`)
@@ -1418,11 +1435,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
       if (k === 'refs') sheet = sh(BEANS[+id][0], `<div class="opt">${refs(+id)}</div>`)
       if (INFO[k]) sheet = INFO[k]()
       if (k === 'auto') sheet = Auto.sheet(id, C)
-      const offD = DOORS.filter((d) => !shown.includes(d)), offA = `${offS.length ? `<h3 class="dvh">沒放在主畫面</h3><div class="ctls offs">${offS.map(ctlx).join('')}</div>` : ''}`
+      const offD = doors.filter((d) => !shown.includes(d)), offA = `${offS.length ? `<h3 class="dvh">沒放在主畫面</h3><div class="ctls offs">${offS.map(ctlx).join('')}</div>` : ''}`
       if (k === 'mode') sheet = sh('火力由誰動', Auto.strip(C, false))
-      const mach = `${offA}${offD.length && !(watch || s.ro) ? `<h3 class="dvh">機台動作</h3><div class="qks">${offD.map((d) => `<button class="btn" data-act="door:${d}" ${can ? '' : 'disabled'}>${d}</button>`).join('')}</div><p class="fnote">送出後要在機台按確認</p>` : ''}`
-      if (k === 'more') sheet = sh(idle ? '機台' : `其他 ${mmss(s.memoAt ?? m.t)}`, `${idle ? mach : `<div class="mks">${MARKS.filter((q) => q !== 'DROP' && (e[q] == null || just(q))).map(ec).join('')}</div>${mkd.length ? `<div class="mkd"><span>改標記</span>${mkd.map((q) => `<button data-act="sheet:ev:${q}">${EV[q]}</button>`).join('')}</div>` : ''}${dev ? '' : `<button class="btn wide dl" data-act="dropnow" ${mine ? '' : 'disabled'}>提前出豆</button>`}${mach}<h3 class="dvh">備註</h3><div class="qks">${o.quick.map((t, i) => `<button class="qk" data-act="memo:${i}">${esc(t)}</button>`).join('')}</div>${o.trial ? '' : `<div class="addq"><span class="inp"><input class="nin" maxlength="12" aria-label="自訂備註" placeholder="自訂備註"></span><button class="btn" data-act="memoadd">加入</button></div>`}${memos()}`}<button class="btn wide" data-act="first:on" ${idle ? '' : 'disabled'}>${ic('pen')}${idle ? '調整主畫面' : '調整主畫面：出豆後才能改'}</button>`)
-      if (k === 'menu') sheet = sh('選單', `<div class="menu">${land && bans.length && md ? `<button data-act="sheet:mode">火力由誰動<span>${s.auto ? Auto.NAME[s.auto.k] : '手動'}</span></button>` : ''}${phone ? '<button data-act="far">遠看</button>' : ''}${rdb ? '' : `<button data-act="sheet:ready">可以入豆提醒<span>${o.rdy === 'off' ? '關' : Remind.MODE[o.rdy].n}</span></button>`}${phone && !land && !idle && dev ? '' : `<button data-act="sheet:target">發展提醒<span>${Remind.goal(o) || '關'}</span></button>`}${last && phone && !land ? '<button data-act="done">看上鍋</button>' : ''}${!land && !done && !s.off && idle ? '<button data-act="first:on">調整主畫面</button>' : ''}${!phone && !s.off && (offS.length || offD.length) ? '<button data-act="sheet:doors">沒放在主畫面的操作</button>' : ''}<button data-act="sheet:off">關火說明</button>${o.trial || !Pages ? '' : '<button data-act="page:records:list">記錄</button><button data-act="page:settings">設定</button>'}</div>`) // 機台在插頭那一顆，這一鍋在標題
+      const mach = `${offA}${offD.length && !(watch || s.ro) ? `<h3 class="dvh">機台動作</h3><div class="qks">${offD.map(doorBtn).join('')}</div>` : ''}`
+      if (k === 'more') sheet = sh(idle ? '機台' : `其他 ${mmss(s.memoAt ?? m.t)}`, `${idle ? mach : `<div class="mks">${MARKS.filter((q) => q !== 'DROP' && e[q] == null).map(ec).join('')}</div>${mkd.length ? `<div class="mkd"><span>改時間</span>${mkd.map((q) => `<button data-act="sheet:ev:${q}">${EV[q]}</button>`).join('')}</div>` : ''}${dev ? '' : `<button class="btn wide dl" data-act="dropnow" ${mine ? '' : 'disabled'}>出豆</button>`}${mach}<h3 class="dvh">備註</h3><div class="qks">${o.quick.map((t, i) => `<button class="qk" data-act="memo:${i}">${esc(t)}</button>`).join('')}</div>${o.trial ? '' : `<div class="addq"><span class="inp"><input class="nin" maxlength="12" aria-label="自訂備註" placeholder="自訂備註"></span><button class="btn" data-act="memoadd">加入</button></div>`}${memos()}`}<button class="btn wide" data-act="first:on" ${idle ? '' : 'disabled'}>${ic('pen')}${idle ? '調整主畫面' : '調整主畫面：出豆後才能改'}</button>`)
+      if (k === 'menu') sheet = sh('選單', `<div class="menu">${land && bans.length && md ? `<button data-act="sheet:mode">火力由誰動<span>${s.auto ? Auto.NAME[s.auto.k] : '手動'}</span></button>` : ''}${phone ? '<button data-act="far">遠看</button>' : ''}${rdb ? '' : `<button data-act="sheet:ready">可以入豆提醒<span>${o.rdy === 'off' ? '關' : Remind.MODE[o.rdy].n}</span></button>`}${phone && !land && !idle && dev ? '' : `<button data-act="sheet:target">發展提醒<span>${Remind.goal(o) || '關'}</span></button>`}${last && phone && !land ? '<button data-act="done">看上鍋</button>' : ''}${!land && !done && !s.off && idle ? '<button data-act="first:on">調整主畫面</button>' : ''}${!phone && !s.off && (offS.length || offD.length) ? '<button data-act="sheet:doors">沒放在主畫面的操作</button>' : ''}${stops ? '<button data-act="sheet:off">關火說明</button>' : ''}${o.trial || !Pages ? '' : '<button data-act="page:records:list">記錄</button><button data-act="page:settings">設定</button>'}</div>`) // 機台在插頭那一顆，這一鍋在標題
     }
     return `<div class="app ${o.device} st-${st}${s.auto ? ' auto' : ''}${bans.length ? ' hasb' : ''}${done ? ' isdone' : ''}${s.far ? ' isfar' : ''}${full ? ` isfull${ltag ? ' hc' : o.w8 ? ` ro1${back ? ' bk' : ''}` : ''}` : ''}${land ? ' land' : ''}${dev ? ' isdev' : ''}${slim ? ' slm' : ''}${ed ? ' edit' : ''}${m.t >= 600 && !done ? ' lt' : ''}">${body}${sheet}</div>`
   }
@@ -1456,7 +1473,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
       const W = el.clientWidth, H = el.clientHeight; if (!W || !H) return
       if (o.s.off && !o.s.rec) { el.innerHTML = ''; return }
       const d = plotData(o.s, o), big = Math.min(1.34, o.k), phone = o.device === 'phone'
-      const r = draw(o.s.v, d, { W, H, key: `c${n}`, fs: Math.round(12 * big), panels: d.st === 'roast' ? 'full' : 'gap', lane: !phone ? 72 : o.s.full || o.s.done || o.s.rec ? (big > 1.2 && !o.land ? 52 : 44) : 0 /* 手機主畫面：滑軌已經有現在值、參考與下一步 */, corner: phone && !o.s.full && !o.s.done && !o.s.rec && !o.s.off, tagEt: true, phase: 'text', tint: o.tint, short3: !o.s.done && !o.s.rec && !keeps(o.s, o), cl: phone && !o.s.full && keeps(o.s, o) ? 46 : 0, ease: painted > 1 && !matchMedia('(prefers-reduced-motion:reduce)').matches, label: d.st === 'roast' ? '烘焙曲線：豆溫、排氣溫、RoR、火力、風量' : '鍋間曲線' })
+      const r = draw(o.s.v, d, { W, H, key: `c${n}`, fs: Math.round(12 * big), panels: d.st === 'roast' ? 'full' : 'gap', lane: !phone ? 72 : o.s.full || o.s.done || o.s.rec ? (big > 1.2 && !o.land ? 52 : 44) : 0 /* 手機主畫面：滑軌已經有現在值、參考與下一步 */, corner: phone && !o.s.full && !o.s.done && !o.s.rec && !o.s.off, lanes: ['heat', 'air'].filter((id) => cap(o, id) !== 'no'), tagEt: true, phase: 'text', tint: o.tint, short3: !o.s.done && !o.s.rec && !keeps(o.s, o), cl: phone && !o.s.full && keeps(o.s, o) ? 46 : 0, ease: painted > 1 && !matchMedia('(prefers-reduced-motion:reduce)').matches, label: d.st === 'roast' ? '烘焙曲線：豆溫、排氣溫、RoR、火力、風量' : '鍋間曲線' })
       geo = r.geo; el.innerHTML = r.svg; if (r.moving) later(false)
     }
     o.gx = (t) => geo && t > (geo.t0 + geo.t1) / 2 // 按鈕放在游標的另一邊
@@ -1465,21 +1482,27 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
     const seen = {}, crowd = {}
     o.room = (ids) => {
       const W = host.clientWidth, H = host.clientHeight; if (!W || !H || o.device === 'tablet') return true // 平板本來就全部放得下
-      const key = [W, H, o.k, o.drum, ids].join('|'); if (key in seen) return seen[key]
+      const key = [W, H, o.k, JSON.stringify(o.cap || 0), ids].join('|'); if (key in seen) return seen[key]
       const r0 = REF, d = host.cloneNode(false); d.removeAttribute('id'); d.style.cssText = `position:absolute;left:0;top:0;visibility:hidden;width:${W}px;height:${H}px;--k:${o.k}`; host.parentNode.appendChild(d)
       const ok = ['dev', 'wait'].every((g) => { d.innerHTML = dock({ ...o, free: false, land: false, try1: ids, s: crowd[g] = crowd[g] || start(g) }); return d.querySelector('.plot').clientHeight >= First.MIN[g] * H })
       d.remove(); REF = r0; return (seen[key] = ok)
     }
     const paint = () => {
-      REF = o.ref; painted++; o.tall1 = host.clientHeight >= 384; o.w8 = host.clientWidth >= 840 && !(o.k > 1.4); o.land = o.device === 'phone' && host.clientWidth >= 560 && host.clientWidth > host.clientHeight * 1.2; o.port = o.device === 'tablet' && host.clientWidth < host.clientHeight; o.wide = o.device === 'tablet' && host.clientWidth >= 1000 && !o.port
+      REF = o.ref; painted++; o.s.may = (id) => cap(o, id) === 'ctl'; o.tall1 = host.clientHeight >= 384; o.w8 = host.clientWidth >= 840 && !(o.k > 1.4); o.land = o.device === 'phone' && host.clientWidth >= 560 && host.clientWidth > host.clientHeight * 1.2; o.port = o.device === 'tablet' && host.clientWidth < host.clientHeight; o.wide = o.device === 'tablet' && host.clientWidth >= 1000 && !o.port
       host.className = `dock${o.theme === 'dark' ? ' dark' : ''}${o.k > 1.4 ? ' big' : ''}${host.clientWidth < 1120 ? ' narrow' : ''}${host.clientHeight < 690 ? ' short' : ''}${host.clientHeight < 780 ? ' h78' : ''}${host.clientWidth < 390 ? ' w36' : ''}${o.port ? ' port' : ''}${o.port && host.clientWidth < 720 ? ' p6' : ''}${o.land && host.clientWidth < 760 ? ' slim' : ''}`; host.style.setProperty('--k', o.k)
       if (o.s.edit && (!['pre', 'gap'].includes(stage(o.s.m)) || o.land || o.s.off || o.s.full || o.s.far || o.s.page || o.s.done)) o.s.edit = null // 入豆了、轉橫了：直接回到烘焙畫面
       const t = document.createElement('div'); t.innerHTML = dock(o)
       host.firstChild ? morph(host.firstChild, t.firstChild) : host.appendChild(t.firstChild)
       chart(); Ctl.gaps(host)
     }
+    // 手動記錄：立刻記下時間與數值，什麼都不送。6 秒內可以收回；同一條連續調算一次
+    const record = (id, v) => {
+      const s = o.s, m = s.m, a = cur(m, id), q = s.logged; if (cap(o, id) !== 'log' || v === a) return
+      if (!(q && q.id === id && q.left > 0 && q.m === m)) s.logged = { id, m, v: a, n: m.steps.length }
+      s.logged.left = UNDO; s.marked = null; m.set(id, v)
+    }
     const send = (id, v, keep) => { // 送出 → 等回讀；從 0 點火要現場確認
-      const s = o.s; v = Math.max(rng(id).lo, Math.min(rng(id).hi, v))
+      const s = o.s; v = Math.max(rng(id).lo, Math.min(rng(id).hi, v)); if (cap(o, id) !== 'ctl') return record(id, v)
       const from = s.sent[id] ?? cur(s.m, id); s.zero = null; if (s.undo && s.undo.id === id) s.undo = null
       if (Auto) Auto.voided(s); if (s.diff) delete s.diff[id]
       if (id === 'heat') { s.stop = null; if ((s.m.heat === 0 || s.sent.heat === 0) && v > 0) { s.onsite = { v, left: 30 }; return } }
@@ -1487,15 +1510,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
       if (keep && from !== v) { s.undo = { id, v: from, to: v, till: performance.now() + Ctl.KEEP }; setTimeout(paint, Ctl.KEEP + 50) }
       s.sent[id] = v; clearTimeout(s['w' + id]); s['w' + id] = setTimeout(() => { if (s.sent[id] === v) { delete s.sent[id]; if (live()) { s.m.set(id, v); (s.okd = s.okd || {})[id] = performance.now() + 1800; setTimeout(paint, 1850) } paint() } }, 900 / Math.min(4, Math.max(1, o.speed)))
     }
+    const LOCK = 1.5, UNDO = 6 // 換了下一步，新鍵先擋 1.5 秒；復原條留 6 秒
     const undo = (e) => {
-      const s = o.s, m = s.m
+      const s = o.s, m = s.m, q = s.back && m.gap ? s.back : m; if (q.hw && q.hw[e]) return // 機台已經動了，不能復原
       if (e === 'DROP') { // 60 秒內回到同一鍋，中間的時間補回去
         const b = s.back, k = b && b.ev.DROP + m.t - b.t; if (!b || m.t > 60) return
         delete b.ev.DROP; b.beans = s.beans; if (b.heat !== m.heat) { b.steps.push([b.t, 'heat', m.heat]); b.heat = m.heat }
         for (let i = 0; i < k; i++) b.tick(); Object.assign(s, { m: b, back: null, by: s.by0, nod: s.nod0, memo: s.memo0, done: false })
       } else if (e === 'CHARGE') { shift(m, s.off0); m.ev = {}; m.beans = null; m.gap = !s.pre0; m.pre = s.pre0; m.cracked = null; Object.assign(s, s.keep) } else { const b = m.gap && s.back; delete (b || m).ev[e]; delete (b ? s.nod0 : s.nod)[e]; delete (b ? s.by0 : s.by)[e] }
-      if (e === 'DROP' || e === 'CHARGE') { delete s.nod[e]; delete s.by[e]; s.cool = 1.2 } else if (s.marked && s.marked.src === 'go') s.cool = 1.2
-      s.marked = null; s.sheet = null
+      if (e === 'DROP' || e === 'CHARGE') { delete s.nod[e]; delete s.by[e] }
+      s.lock = LOCK; s.marked = null; s.sheet = null
     }
     const move = (e, d) => {
       const s = o.s, m = s.m
@@ -1503,13 +1527,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
       else if (e === 'DROP' && s.back) { const b = s.back, t0 = b.ev.DROP; if (d > 0) for (const x of m.log) if (x.t > 0 && t0 + x.t > b.t && x.t <= d) { b.log.push({ ...x, t: t0 + x.t }); b.t = t0 + x.t } b.ev.DROP += d; shift(m, -d) } else { const b = m.gap ? s.back : m; b.ev[e] = Math.max(1, Math.min(b.t, b.ev[e] + d)) }
       if (s.marked && s.marked.e === e) s.marked.at = mmss(e === 'DROP' && s.back ? s.back.ev.DROP : m.ev[e])
     }
-    const doMark = (e, src = 'go', by = 'me') => {
-      const s = o.s, m = s.m, nodata = !live(); if (m.ev[e] != null) return
-      s.sheet = null; s.beans = m.beans; if (nodata) s.nod[e] = true
+    // 按大鍵、事件列、「其他」的入豆與出豆都走這裡。入豆要在機台確認，出豆在畫面確認（照契約的 risk）；送不出去時只記時間
+    const drive = (e) => { const s = o.s; return cap(o, e) === 'ctl' && !s.ro && !s.off && live() && !['other', 'none', 'watch'].includes(s.lease) }
+    const press = (e, src) => {
+      const s = o.s; if (s.m.ev[e] != null || s.m.gap && e === 'DROP') return
+      if (!['CHARGE', 'DROP'].includes(e) || !drive(e)) return doMark(e, src)
+      if (e === 'CHARGE') { s.sheet = null; s.onsite = { mark: e, left: 30 } } else { s.sheet = 'gate'; s.gateP = performance.now() }
+    }
+    const doMark = (e, src = 'go', by = 'me', hw = false) => {
+      const s = o.s, m = s.m, nodata = !live(); if (m.ev[e] != null) return; const n0 = nextEv(m, o.free, !nodata)
+      s.logged = null; s.sheet = null; s.beans = m.beans; if (nodata) s.nod[e] = true
       if (e === 'CHARGE') { s.off0 = m.t; s.pre0 = !!m.pre; s.keep = { back: s.back, by: s.by, nod: s.nod, memo: s.memo, by0: s.by0, nod0: s.nod0, memo0: s.memo0 }; m.charge(); Object.assign(s, { back: null, nod: nodata ? { CHARGE: true } : {}, by: {}, memo: [], done: false, v: newView() }) }
       if (e !== 'CHARGE' && e !== 'DROP') toNow(s.v, m.t)
-      m.ev[e] = m.t; s.by[e] = by; s.marked = { e, src, at: mmss(m.t), left: Math.max(4, (e === 'CHARGE' ? 20 : 10) / Math.max(1, o.speed / 2)), arm: 1.2, nodata }
+      m.ev[e] = m.t; s.by[e] = by; s.marked = { e, src, at: mmss(m.t), left: UNDO, arm: LOCK, nodata, hw }; if (hw) (m.hw = m.hw || {})[e] = true
       if (e === 'DROP') { Object.assign(s, { back: m, by0: s.by, nod0: s.nod, memo0: s.memo, nod: {}, memo: [], by: {}, v: newView(), peek: { k: 'last', man: false } }); s.m = between(m, 5) }
+      if (nextEv(s.m, o.free, !nodata) !== n0) s.lock = LOCK
     }
     // 圖表全畫面：先是版面本身；瀏覽器真的能全螢幕就一起用。返回鍵、Esc、按鈕都能離開，看的範圍不變
     const setFull = (on, from) => {
@@ -1530,10 +1562,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
       if (k === 'zero' && s.zero && s.zero.id === x) send(x, rng(x).lo, true)
       if (k === 'revert' && s.undo && s.undo.id === x && live() && s.lease !== 'other' && s.lease !== 'none' && s.lease !== 'watch') { const u = s.undo; s.undo = null; send(x, u.v) } // 走一般的送出：從 0 回來照樣要現場確認
       if (k === 'first') First.act(x, o)
-      if (k === 'dropnow' && performance.now() - s.moreP > 500) doMark('DROP', 'cell') // 提前出豆：先開「其他」再按一次，剛打開的半秒內不收
+      if (k === 'dropnow' && performance.now() - s.moreP > 500) press('DROP', 'cell') // 出豆：先開「其他」再按一次，剛打開的半秒內不收
       if (k === 'sheet') { s.sheet = y ? `${x}:${y}` : x; if (x === 'memo' || x === 'more') s.memoAt = m.t; if (x === 'more') s.moreP = performance.now(); if (x === 'markat') { s.curAt = Math.max(1, s.v.cur ?? m.t); s.v.cur = null } }
       if (k === 'markat' && m.ev[x] == null && (x !== 'DROP' || !['other', 'none', 'watch'].includes(s.lease))) { const t = s.curAt, d = t - m.t; if (x === 'DROP' && m.ev.FCs == null && y !== 'ok') { s.sheet = 'markdrop'; s.mdP = performance.now(); paint(); return } if (y === 'ok' && performance.now() - s.mdP < 500) return; doMark(x, 'cell'); if (x === 'DROP') { if (d) move('DROP', d) } else { m.ev[x] = t; s.marked.at = mmss(t) } s.sheet = null }
       if (k === 'close') s.sheet = null
+      if (k === 'note') { const b = m.gap && s.back, L = b ? s.memo0 : s.memo, q = { t: b ? b.ev.DROP + m.t : m.t, s: x }; L.push(q); s.sheet = null; s.marked = null; s.logged = { id: x, at: mmss(m.t), left: UNDO, L, q } } // 冷卻記在剛出豆那一鍋
+      if (k === 'unlog' && s.logged) { const q = s.logged; s.logged = null; if (q.L) q.L.splice(q.L.indexOf(q.q), 1); else if (q.m === m) { m.set(q.id, q.v); m.steps = m.steps.filter((p, i) => i < q.n || p[1] !== q.id) } }
       if (k === 'door') { s.sheet = null; s.onsite = { door: x, left: 30 } }
       if (k === 'full') { setFull(!s.full); return }
       if (k === 'far') { s.far = !s.far; s.sheet = null }
@@ -1553,23 +1587,23 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
       if (k === 'auto') Auto.act(x, y, s, o)
       if (k === 'msg') s.msg = null
       if (k === 'ack') s.alarm = null
-      if (k === 'cell') { const t = (s.done ? s.back : m).ev[x], q = s.marked; if (t == null && x === 'DROP' && !s.done && m.ev.FCs == null) Object.assign(s, { sheet: 'drop', dropT: m.t, dropP: performance.now() }); /* 離火力 +5 只有幾 px：一爆前要再確認 */ else if (t == null) doMark(x, 'cell'); else if (q && q.e === x && q.src === 'cell' && q.left > 0) { if (q.arm > 0) q.arm = 1.2; else undo(x) } else s.sheet = 'ev:' + x }
+      if (k === 'cell') { const t = (s.done ? s.back : m).ev[x], q = s.marked; if (t == null && x === 'DROP' && !s.done && m.ev.FCs == null && !drive('DROP')) Object.assign(s, { sheet: 'drop', dropT: m.t, dropP: performance.now() }); /* 離火力 +5 只有幾 px：一爆前要再確認 */ else if (t == null) press(x, 'cell'); else if (!(q && q.e === x && q.arm > 0)) s.sheet = 'ev:' + x } // 剛標完還在連按，不打開面板
+      if (k === 'gateok' && performance.now() - s.gateP > 500) { s.sheet = null; if (drive('DROP')) doMark('DROP', 'go', 'me', true) } // 時間記真正送出的那一刻
       if (k === 'dropok' && performance.now() - s.dropP > 700) { const d = s.dropT - m.t; doMark('DROP', 'cell'); if (d) move('DROP', d) } // 連按兩下不會通過
       if (k === 'memo') { s.memo.push({ t: s.sheet ? s.memoAt : m.t, s: o.quick[+x] }); s.sheet = null }
       if (k === 'memoadd') { const i = host.querySelector('.nin'), t = i && i.value.trim(); if (t) { o.quick = [t, ...o.quick.filter((q) => q !== t)].slice(0, 9); i.value = '' } }
       if (k === 'unmemo') (s.done ? s.memo0 : s.memo).splice(+x, 1)
       if (k === 'undo') { const q = x || s.marked && s.marked.e; if (q) undo(q) }
-      if (k === 'hush') { if (s.marked) s.marked.arm = Math.max(s.marked.arm, 1.2); if (s.cool > 0) s.cool = 1.2 } // 還在連按就繼續擋
+      if (k === 'mark' && !(s.lock > 0)) press(x, 'go')
       if (k === 'mv') move(x, +y)
-      if (k === 'mark') doMark(x)
-      if (k === 'stop') { // 離線：送不出去；中斷：送了但沒有回讀，畫面不可以說已關
+      if (k === 'stop' && !s.ro && cap(o, 'heat') === 'ctl') { // 離線：送不出去；中斷：送了但沒有回讀，畫面不可以說已關
         s.edit = null; s.onsite = null; s.auto = null; s.msg = null; s.drag = null; s.zero = null; s.undo = null; s.sent = {}; s.sheet = null; s.stopAge = 0; s.stop = s.net === false ? 'fail' : s.link === 'down' || s.link === 'restart' ? 'late' : 'sent'
         if (live()) setTimeout(() => { if (live()) { s.m.set('heat', 0); s.stopAge = 0; paint() } }, 1200)
       }
       paint()
     }
     First.wire(host, () => ({ o, paint }))
-    Ctl.wire(host, () => ({ s: o.s, rng, val: (id) => cur(o.s.m, id), set: send, paint }))
+    Ctl.wire(host, () => ({ s: o.s, rng, log: (id) => cap(o, id) === 'log', val: (id) => cur(o.s.m, id), set: send, paint }))
     // 關火不等 click：剛拖完滑軌的 0.1 秒內，瀏覽器會把下一個點按當成「停住慣性」，不送 click。手指在鍵上按下又放開就收
     const downs = new Set(); let stopAt = -1e9
     host.addEventListener('pointerdown', (e) => { if (e.button <= 0 && e.target.closest('.stop[data-act=stop]')) downs.add(e.pointerId) }, true)
@@ -1580,10 +1614,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (o.s.sheet || o.s.far || o.s.full)) { if (o.s.sheet || o.s.far) { o.s.sheet = null; o.s.far = false; paint() } else setFull(false) } })
     setInterval(() => { // 真實時間：防連按、復原期、關火結果
       const s = o.s, k = s.marked; let p = false
-      if (k && k.arm > 0) { k.arm -= 0.2; p = k.arm <= 0 } if (k && k.left > 0) { k.left -= 0.2; p = p || k.left <= 0 } if (s.cool > 0) { s.cool -= 0.2; p = p || s.cool <= 0 }
-      if (s.stop && live() && s.m.heat === 0 && s.stopAge < 10) { s.stopAge += 0.2; p = p || s.stopAge >= 10 }
+      if (k && k.arm > 0) { k.arm -= 0.1; p = k.arm <= 0 } if (k && k.left > 0) { k.left -= 0.1; p = p || k.left <= 0 } if (s.logged && s.logged.left > 0) { s.logged.left -= 0.1; p = p || s.logged.left <= 0 } if (s.lock > 0) { s.lock -= 0.1; p = p || s.lock <= 0 }
+      if (s.stop && live() && s.m.heat === 0 && s.stopAge < 10) { s.stopAge += 0.1; p = p || s.stopAge >= 10 }
       if (p) paint()
-    }, 200)
+    }, 100)
     setInterval(() => { const s = o.s; if (!o.speed || !s.onsite) return; if (--s.onsite.left <= 0) { if (s.onsite.auto) Auto.denied(s); else s.onsite = null } paint() }, 1000)
     const tick = () => {
       let m = o.s.m; if (o.s.off) return
@@ -1595,13 +1629,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
           if (m.ev.FCs != null && m.t - m.ev.FCs > 112) doMark('DROP')
         }
       }
-      m = o.s.m; if (Auto) Auto.tick(o.s, REF); m.tick()
+      m = o.s.m; if (Auto) Auto.tick(o.s, REF)
+      for (const id of ['heat', 'air']) if (cap(o, id) === 'no' && !m.pre) for (const q of m.gap ? GAP : REF.steps) if (q[1] === id && q[0] === m.t) m.set(id, q[2]) // 模擬：沒有這一項時，當作有人在機台上照參考調
+      m.tick()
       { const s = o.s, V = s.v; if (s.peek.k === 'last' && !s.peek.man && m.gap && live() && turned(m) && !V.focus && V.pick !== 'free' && !Object.keys(V.y).length && V.cur == null && !s.sheet && !s.done) { s.peek.k = 'gap'; if (o.after !== 'gap') s.v = newView() } } // 正在看細節（拉近、按住讀值、開著面板）就不換，等看完
       hooks.tick && hooks.tick(m); paint()
     }
     const api = {
       o, paint, act, doMark, geo: () => geo,
-      set(p) { Object.assign(o, p); if ('device' in p) { o.s.sheet = null; o.s.v = newView() } if ('speed' in p) { clearInterval(timer); if (o.speed) timer = setInterval(tick, 1000 / o.speed) } paint() },
+      set(p) { Object.assign(o, p); if ('cap' in p) { const s = o.s; Object.assign(s, { sheet: null, onsite: null, undo: null, zero: null, drag: null, sent: {}, logged: null, marked: null, edit: null }); if (cap(o, 'heat') !== 'ctl') { s.auto = null; s.stop = null } } if ('device' in p) { o.s.sheet = null; o.s.v = newView() } if ('speed' in p) { clearInterval(timer); if (o.speed) timer = setInterval(tick, 1000 / o.speed) } paint() },
       stage(id) { REF = o.ref; o.stage = id; o.s = start(id); painted = 0; paint() },
       state(id) { // ok stale down offline other onsite alarm stop，另有 stopped、stopdown、stopoff
         const s = o.s, d = id === 'stopdown' ? 'down' : id === 'stoprestart' ? 'restart' : id === 'stopoff' ? 'offline' : id
@@ -1619,7 +1655,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
         if (id === 'stopoff') s.stop = 'fail'
         paint()
       },
-      confirm() { const s = o.s; if (s.onsite) { if (s.onsite.auto) { s.pidF = s.onsite.auto.follow; Auto.start(s, s.onsite.auto) } else if (s.onsite.take) s.lease = 'me'; else if (!s.onsite.door) s.m.set(s.onsite.id || 'heat', s.onsite.v); s.onsite = null; paint() } },
+      confirm() { const s = o.s; if (s.onsite) { if (s.onsite.auto) { s.pidF = s.onsite.auto.follow; Auto.start(s, s.onsite.auto) } else if (s.onsite.take) s.lease = 'me'; else if (s.onsite.mark) { if (drive(s.onsite.mark)) doMark(s.onsite.mark, 'go', 'me', true) } else if (!s.onsite.door) s.m.set(s.onsite.id || 'heat', s.onsite.v); s.onsite = null; paint() } },
       upset(v = 110) { o.s.m.upset = v },
     }
     api.set({ speed: o.speed }); if (o.state && o.state !== 'ok') api.state(o.state)
@@ -1637,9 +1673,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
   const wide = () => innerWidth >= 760 && innerHeight >= 520, // 手機橫放不算寬
     svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`
   const seg = (t, k, xs) => `<h2>${t}</h2><div role="group" aria-label="${t}">${xs.map(([v, n]) => `<button data-${k}="${v}">${n}</button>`).join('')}</div>`
+  // 機台能力：每一項是程式可控、手動記錄、還是沒有。入豆、出豆至少要能記時間，所以沒有「沒有」
+  const ITEMS = [['heat', '火力'], ['air', '風量'], ['drum', '轉速'], ['CHARGE', '入豆'], ['DROP', '出豆'], ['cool', '冷卻盤']], WAY = [['ctl', '程式可控'], ['log', '手動記錄'], ['no', '沒有']]
+  const all = (v) => Object.fromEntries(ITEMS.map(([k]) => [k, v])), PRE = { ctl: all('ctl'), mix: { ...all('log'), heat: 'ctl', air: 'ctl' }, log: all('log') }
+  let cap = { ...PRE.ctl }
   root.className = 'tr'
-  root.innerHTML = `<div class="st"><i>模擬</i><span role="status"></span><button class="cf" data-x="confirm" hidden>按機台確認鈕</button><button data-x="play"></button><button data-x="panel" aria-label="試用選項" aria-expanded="false">${svg('M5 7h9M18 7h1M5 17h1M10 17h9M16 4.500v5M8 14.500v5')}</button></div><div class="fit"><div class="dev"><div style="height:100%"></div></div></div>
-<div class="ov pn" hidden><div class="bx">${seg('速度', 's', [[1, '1×'], [2, '2×'], [4, '4×'], [10, '10×']])}${seg('重來，從', 'g', [['pre', '預熱'], ['wait', '入豆前'], ['dry', '脫水'], ['crack', '一爆前'], ['dev', '出豆前']])}${seg('出豆後的圖', 'a', [['keep', '保留曲線'], ['gap', '馬上換鍋間圖']])}${seg('介面', 'p', [['phone', '手機'], ['tablet', '平板']])}${seg('機台', 'm', [['A', '有轉速'], ['B', '沒有轉速']])}${seg('狀況', 'c', [['ok', '正常'], ['down', '機台斷線'], ['offline', '離線'], ['other', '別人控制']])}${seg('RoR', 'u', [['110', '急掉'], ['-110', '衝高']])}${seg('一爆聲', 'v', [[1, '開'], [0, '關']])}</div></div>
+  root.innerHTML = `<div class="st"><i>模擬</i><span role="status"></span><button class="cb" data-x="cap" aria-expanded="false">機台能力</button><button class="cf" data-x="confirm" hidden>按機台確認鈕</button><button data-x="play"></button><button data-x="panel" aria-label="試用選項" aria-expanded="false">${svg('M5 7h9M18 7h1M5 17h1M10 17h9M16 4.500v5M8 14.500v5')}</button></div><div class="fit"><div class="dev"><div style="height:100%"></div></div></div>
+<div class="ov pn op" hidden><div class="bx">${seg('速度', 's', [[1, '1×'], [2, '2×'], [4, '4×'], [10, '10×']])}${seg('重來，從', 'g', [['pre', '預熱'], ['wait', '入豆前'], ['dry', '脫水'], ['crack', '一爆前'], ['dev', '出豆前']])}${seg('出豆後的圖', 'a', [['keep', '保留曲線'], ['gap', '馬上換鍋間圖']])}${seg('介面', 'p', [['phone', '手機'], ['tablet', '平板']])}${seg('狀況', 'c', [['ok', '正常'], ['down', '機台斷線'], ['offline', '離線'], ['other', '別人控制']])}${seg('RoR', 'u', [['110', '急掉'], ['-110', '衝高']])}${seg('一爆聲', 'v', [[1, '開'], [0, '關']])}</div></div>
+<div class="ov pn cp" hidden><div class="bx"><div role="group" aria-label="預設組合">${[['ctl', '全部可控'], ['mix', '混合'], ['log', '全部手記']].map(([v, n]) => `<button data-pre2="${v}">${n}</button>`).join('')}</div>${ITEMS.map(([k, n]) => `<section><h2>${n}</h2><div role="group" aria-label="${n}">${WAY.map(([v, t]) => (v === 'no' && ['CHARGE', 'DROP'].includes(k) ? '<i></i>' : `<button data-k="${k}" data-c2="${v}">${t}</button>`)).join('')}</div></section>`).join('')}</div></div>
 <div class="ov on"><div class="hi" role="dialog" aria-labelledby="ttl"><h1 id="ttl">Roastio Dock 試用</h1><p>模擬資料，不會連到任何機台。</p><div><button data-go="1">1 倍速</button><button data-go="4">4 倍速</button></div></div></div>`
   let speed = 1, on = false, snd = true, ac, picked = null
   const look = (m) => { // 現場看得到、聽得到的事
@@ -1672,27 +1713,30 @@ html,body{margin:0;height:100%;overflow:hidden;background:#D9D2C9}
     const s = m.o.s; $('.st span').textContent = look(s.m); $('.cf').hidden = !s.onsite;
     const p = $('[data-x=play]'); if (p.dataset.on !== String(on)) { p.dataset.on = on; p.innerHTML = on ? svg('M9 6v12M15 6v12') : svg('M8 5.500 18 12 8 18.500z'); p.setAttribute('aria-label', on ? '暫停' : '繼續') }
     const press = (q, f) => root.querySelectorAll(q).forEach((b) => b.setAttribute('aria-pressed', !!f(b.dataset)))
-    press('[data-s]', (d) => +d.s === speed); press('[data-p]', (d) => d.p === m.o.device); press('[data-a]', (d) => (d.a === 'gap') === (m.o.after === 'gap')); press('[data-m]', (d) => (d.m === 'A') === (m.o.drum !== false))
+    press('[data-s]', (d) => +d.s === speed); press('[data-p]', (d) => d.p === m.o.device); press('[data-a]', (d) => (d.a === 'gap') === (m.o.after === 'gap')); press('[data-k]', (d) => cap[d.k] === d.c2); press('[data-pre2]', (d) => Object.keys(cap).every((k) => cap[k] === PRE[d.pre2][k]))
     press('[data-c]', (d) => d.c === (s.net === false ? 'offline' : s.link === 'down' ? 'down' : s.lease === 'other' ? 'other' : 'ok')); press('[data-v]', (d) => !!+d.v === snd)
   }
   const run = (v) => { on = v; m.set({ speed: v ? speed : 0 }); sync() }
-  const panel = (v) => { $('.pn').hidden = !v; $('[data-x=panel]').setAttribute('aria-expanded', v) }
+  const capPanel = (v) => { $('.cp').hidden = !v; $('[data-x=cap]').setAttribute('aria-expanded', v); if (v) panel(false) }
+  const panel = (v) => { if (v) capPanel(false); $('.op').hidden = !v; $('[data-x=panel]').setAttribute('aria-expanded', v) }
   root.addEventListener('click', (e) => {
-    if (e.target.classList.contains('pn')) return panel(false)
+    if (e.target.classList.contains('pn')) { panel(false); return capPanel(false) }
     const b = e.target.closest('button'); if (!b) { sync(); return } const d = b.dataset
     if (d.go) { speed = +d.go; try { ac = new (globalThis.AudioContext || globalThis.webkitAudioContext)(); const r = ac.resume(); if (r && r.catch) r.catch(() => {}) } catch {} $('.on').remove(); m.stage('wait'); run(true) }
-    if (d.x === 'play') run(!on); if (d.x === 'panel') panel($('.pn').hidden); if (d.x === 'confirm') m.confirm()
+    if (d.x === 'play') run(!on); if (d.x === 'panel') panel($('.op').hidden); if (d.x === 'confirm') m.confirm()
     if (d.s) { speed = +d.s; run(true) }
     if (d.g) { m.stage(d.g); run(true); panel(false) }
     if (d.p) { picked = true; m.set({ device: d.p }); fit(); panel(false) }
     if (d.a) { m.o.s.peek.man = false; m.o.s.v = globalThis.RoastCurve.newView(); m.set({ after: d.a }); panel(false) }
-    if (d.m) { m.set({ drum: d.m === 'A' }); panel(false) }
+    if (d.x === 'cap') capPanel($('.cp').hidden)
+    if (d.k) { cap = { ...cap, [d.k]: d.c2 }; m.set({ cap }) }
+    if (d.pre2) { cap = { ...PRE[d.pre2] }; m.set({ cap }) }
     if (d.c) { m.state(d.c); panel(false) }
     if (d.u) { m.upset(+d.u); panel(false) }
     if (d.v) snd = !!+d.v
     sync()
   })
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') panel(false) })
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { panel(false); capPanel(false) } })
   const dark = matchMedia('(prefers-color-scheme: dark)'), theme = () => { const t = document.documentElement.dataset.theme; m.set({ theme: t || (dark.matches ? 'dark' : 'light') }) }
   dark.addEventListener('change', theme); const mo = new MutationObserver(theme); mo.observe(document.documentElement, { attributeFilter: ['data-theme'] })
   const ro = new ResizeObserver(() => { fit(); m.paint() }); ro.observe($('.fit'))
