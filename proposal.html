@@ -69,6 +69,17 @@ svg .l path{fill:none;stroke:var(--ink2);stroke-width:1.4}svg .d{stroke-dasharra
 <p class="sources">公開價格參照：<a href="https://www.digikey.tw/en/products/detail/espressif-systems/ESP32-S3-WROOM-1-N16R8/16163954">DigiKey ESP32-S3-WROOM-1-N16R8</a>、<a href="https://www.mouser.tw/zh/c/?q=ESP32-S3">Mouser ESP32-S3</a>、<a href="https://www.icshop.com.tw/en/products/368030502266">CM5 台灣通路</a>。價格依採購數量與日期而異。</p>
 </section>
 
+<section class="card"><h2>成本試算｜與原 CM5＋Linux 架構比較</h2>
+<p>改採跨平台烘焙核心，把曲線、分析及配方等應用功能放在操作裝置，就能用 Android、iOS 或電腦執行，不再要求每台烘豆機具備桌面版 Artisan 的 Linux 環境。</p>
+<div class="tw"><table><thead><tr><th>配置</th><th>原提案 CM5</th><th>現行方向試算</th><th>節省比例</th></tr></thead><tbody>
+<tr><td>外接操作｜已有相容網路</td><td data-h="原提案 CM5">NT$6,600～8,400</td><td data-h="現行方向試算">NT$0 新增通訊硬體</td><td data-h="節省比例">可免新增此硬體</td></tr>
+<tr><td>外接操作｜需加通訊閘道</td><td data-h="原提案 CM5">NT$6,600～8,400</td><td data-h="現行方向試算"><b>約 NT$1,000～1,500</b></td><td data-h="節省比例"><b>約 77～88%</b></td></tr>
+<tr><td>內建操作｜Android 整合面板＋閘道</td><td data-h="原提案 CM5">NT$8,550～11,850</td><td data-h="現行方向試算"><b>約 NT$5,800～6,800</b></td><td data-h="節省比例"><b>約 20～51%</b></td></tr>
+</tbody></table></div>
+<div class="pair"><div class="module"><h3>外接操作試算</h3><p>以現成 ESP32-S3 隔離式 RS-485 通訊板 NT$610 為參考，加上供電、配線及整合料件的初估預留 NT$390～890。若已有相容網路介面則不需新增此模組。</p></div><div class="module"><h3>內建操作試算</h3><p>以 8.7～9.7 吋消費級 Android 平板的公開零售參考價 NT$4,699～5,199，閘道 NT$610，以及固定件、供電與線材暫抓 NT$500～1,000，合計 NT$5,809～6,809，取整數區間。現有網路可直連時省去閘道。真正內嵌式工業面板須另詢價。</p></div></div>
+<p><b>不只是硬體：</b>同一個跨平台 App 與烘焙核心可服務外接裝置與內建面板；減少專用載板、螢幕介面、桌面 Linux 系統與雙套功能的維護，也讓硬體換代、不同容量或機型選配更容易。不必限定 Raspberry Pi；Linux 面板仍是可選方案。</p>
+<p class="note">原提案為舊版 CM5 組件估價（未稅），目前以公開零售價格和預留額保守比較，非同一供應商量產報價。節省上下限由區間交叉計算；百分比僅供方向討論。不包含原機控制器、軟體研發、組裝、認證及維修；尚未測試相同功能效能、長時間運作與實際工業環境（溫度、供電、無電池或電池維護）。Android 平板不等於已核定的工業機種。</p>
+<p class="sources">公開參考：<a href="https://www.icshop.com.tw/zh-hant/products/368031700331">隔離 RS-485 ESP32-S3 工控板</a>、<a href="https://www.mi.com/tw/product/redmi-pad-se-8-7-inch-4g/faq/">Redmi 8.7 吋建議售價</a>、<a href="https://www.mi.com/tw/product/redmi-pad-2-9-7-inch/buy/">Redmi 9.7 吋公開通路</a>。價格隨採購量、規格、匯率與活動而變動。</p></section>
 <section class="card"><h2>軟體與通訊的分工</h2>
 <div class="tw"><table><thead><tr><th>層級</th><th>工作</th></tr></thead><tbody>
 <tr><td>操作軟體（共用）</td><td data-h="工作">操作畫面、曲線記錄、RoR／分析、配方管理、進階自動化與 Roastio 批次整合。外接裝置和內建面板使用同一套系統。</td></tr>
