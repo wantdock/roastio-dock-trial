@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F2EC">
+<title>下一代烘豆機｜Roastio Dock 技術交流</title>
+<style>
+:root{--bg:#F6F2EC;--surface:#fff;--ink:#2A211C;--muted:#6B5E55;--line:#E4DBD0;--primary:#A63D2A;--soft:#F6E3DD}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.wrap{max-width:1032px;margin:auto;padding:0 24px}
+header .wrap{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{color:var(--primary);font-size:20px;font-weight:750;letter-spacing:-.35px}.tag{font-size:13px;color:var(--muted)}
+main.wrap{padding-block:48px 56px}
+.hero{padding:0 0 34px}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.09em;color:var(--primary);margin:0 0 10px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.18;letter-spacing:-.045em;margin:0 0 18px}h2{font-size:24px;line-height:1.3;margin:0 0 12px}h3{font-size:18px;line-height:1.35;margin:0 0 8px}
+p{margin:0 0 12px}.lead{font-size:18px;color:var(--muted);max-width:760px;margin-bottom:24px}
+a{color:var(--primary)}a:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;background:var(--primary);color:white;text-decoration:none;font-weight:700;border-radius:10px;margin-bottom:8px}.small{display:block;font-size:13px;color:var(--muted)}
+section{border-top:1px solid var(--line);padding:27px 0}.sub{color:var(--muted);max-width:740px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:15px;background:var(--surface);padding:20px;min-width:0}.card p{color:var(--muted);margin-bottom:0}
+.num{font-size:13px;font-weight:750;color:var(--primary);margin-bottom:10px;letter-spacing:.06em}
+.flows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.flow{min-width:0;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface)}.flow b{display:block;font-size:16px;margin-bottom:6px}.flow span{color:var(--muted);font-size:14px}.flow:first-child{background:var(--soft);border-color:#E3B5A5}
+.note{font-size:14px;color:var(--muted);margin:14px 0 0}.questions{list-style:none;margin:0;padding:0;counter-reset:q}
+.questions li{counter-increment:q;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.questions li::before{content:"0" counter(q);font-size:13px;font-weight:750;color:var(--primary);padding-top:2px}.questions li:last-child{border-bottom:0}
+.questions b{display:block}.questions span{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:18px 0 0;color:var(--muted);font-size:13px}
+@media(max-width:680px){.wrap{padding-inline:18px}main.wrap{padding-block:28px 36px}.grid,.flows{grid-template-columns:1fr}.hero{padding-bottom:24px}.lead{font-size:16px}.card{padding:17px}section{padding:22px 0}h2{font-size:21px}.tag{font-size:12px}}
+@media print{body{background:white;font-size:12pt}.wrap{max-width:none;padding-inline:0}main.wrap{padding-block:20px}header .wrap{min-height:40px}.hero{padding-bottom:16px}.grid,.flows{grid-template-columns:repeat(3,minmax(0,1fr))}.card,.flow,.questions li{break-inside:avoid}.cta{color:var(--primary);background:none;padding:0;min-height:0;text-decoration:underline}section{padding:14px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand">Roastio Dock</span><span class="tag">技術交流</span></div></header>
+<main class="wrap">
+<div class="hero">
+<p class="eyebrow">烘豆機的下一步</p>
+<h1>讓好機器，配上更好的烘焙體驗</h1>
+<p class="lead">從烘豆機既有的機械與電控能力出發，討論操作、曲線、重複性與生產管理，哪些可以一起做得更好。</p>
+<a class="cta" href="./">試玩烘豆操作介面</a>
+<span class="small">以模擬資料體驗調整火力、風量、記錄與縮放曲線；未連接實體烘豆機。</span>
+</div>
+<section>
+<h2>可以從哪裡開始？</h2>
+<p class="sub">不一定要重新設計整台機器，也不一定要一次做到全自動。</p>
+<div class="grid">
+<article class="card"><div class="num">01 / 操作</div><h3>更直覺的烘焙工作台</h3><p>讓烘豆師在同一畫面看曲線、記錄事件、調整可用的機台參數。面板、手機或平板，可以依機台與使用習慣選擇。</p></article>
+<article class="card"><div class="num">02 / 自動化</div><h3>從記錄走向可重複的烘焙</h3><p>把配方、歷史曲線與操作紀錄放在一起，探索下一鍋如何更容易重現；控制、重播與故障保護則依現有電控能力逐步驗證。</p></article>
+<article class="card"><div class="num">03 / 生產</div><h3>讓每一鍋成為生產紀錄</h3><p>烘焙結束後，曲線與批次可連到 Roastio 的訂單、待烘數量、出爐重量與庫存，減少烘豆師重複登錄。</p></article>
+</div>
+</section>
+<section>
+<h2>新機與既有機台，都有不同切入點</h2>
+<div class="flows">
+<div class="flow"><b>既有機台</b><span>先從讀取與記錄著手；能否進一步整合操作，取決於既有控制介面。</span></div>
+<div class="flow"><b>新一代機台</b><span>共同探索面板、外接裝置、離線運作及配方管理，讓軟硬體從一開始就對齊。</span></div>
+<div class="flow"><b>烘豆店／工廠</b><span>把機器與日常烘焙工作串起來，讓烘豆師少做資料整理，有更多時間烘豆。</span></div>
+</div>
+<p class="note">保留現有 PLC 與機台安全保護；先確認實際能力及使用需求，再決定是否增加控制功能。一開始不限定板卡、螢幕尺寸、通訊協定或產品型態。</p>
+</section>
+<section>
+<h2>一起聊聊</h2>
+<ol class="questions">
+<li><div><b>下一代機器，你最想改善什麼？</b><span>是操作方式、烘焙一致性、全自動流程，還是服務、維修與診斷？</span></div></li>
+<li><div><b>使用者現在最常遇到什麼問題？</b><span>從機器售出後的實際需求與回饋出發，找出最值得做的第一個功能。</span></div></li>
+<li><div><b>現有機台的哪些能力已經可以利用？</b><span>除了溫度讀取，已有的電控、面板和自動烘焙功能能否連到更好的操作介面？</span></div></li>
+<li><div><b>先從哪一台機器或哪個場景試比較合適？</b><span>一台既有機、小型測試機或新的高階機；先用小範圍實驗理解可行性。</span></div></li>
+</ol>
+</section>
+<footer>Roastio Dock · 烘焙數位化技術方向交流 <br>上述為討論方向，非正式規格或合作承諾。</footer>
+</main>
+</body>
+</html>
